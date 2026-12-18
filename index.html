@@ -114,14 +114,11 @@ body.dark .gnb .logo .lt{opacity:1}
 
 /* 1 메인 (핑크, 가운데 정렬) */
 .s-hero{background:var(--pink);color:var(--milk)}
-.s-hero .cups{position:absolute;left:510px;top:110px;width:900px;height:520px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.s-hero .cups img{position:absolute;filter:drop-shadow(0 30px 34px rgba(58,20,34,.28))}
-.s-hero .c1{left:40px;top:40px;width:310px}
-.s-hero .c3{right:40px;top:40px;width:310px}
-.s-hero .c2{left:260px;top:60px;width:380px;z-index:2}
-.s-hero .copy{position:absolute;left:160px;top:660px;width:1600px;text-align:center;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .seoul{position:absolute;left:0;bottom:0;width:100%;height:min(12.5vw,22vh);object-fit:cover;object-position:center bottom;pointer-events:none}
+.s-hero .mk{background:linear-gradient(transparent 62%,rgba(240,110,160,.75) 62%,rgba(240,110,160,.75) 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s-hero .copy{position:absolute;left:160px;top:532px;width:1600px;text-align:center;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
 .s-hero .pre{font-size:22px;font-weight:800;color:var(--hl)}
-.s-hero .t1{font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1.15;margin:8px 0 30px}
+.s-hero .t1{font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1.15;margin:6px 0 24px}
 .s-hero .inner{display:inline-flex;flex-direction:column;align-items:stretch}
 .s-hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .s-hero .date{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:14px;background:var(--milk);color:var(--pink);font-size:22px;font-weight:800;height:60px;padding:0 30px;border-radius:999px}
@@ -132,15 +129,14 @@ body.dark .gnb .logo .lt{opacity:1}
 .s-hero .btn.fill:hover{background:var(--milk);border-color:var(--milk);color:var(--pink)}
 
 /* 영상 */
-.s-film{background:#FFFAF0}
-.s-film .film{top:0;bottom:0;width:100%;height:100%;object-fit:cover}
-.s-film .film-cap{position:absolute;left:160px;top:960px;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
-.s-film .sound{position:absolute;right:160px;top:944px;display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:16px;font-weight:700;color:var(--milk);background:rgba(58,20,34,.7);border:1.5px solid transparent;border-radius:999px;padding:10px 20px;cursor:pointer;backdrop-filter:blur(6px)}
-.s-film .sound:hover{background:var(--milk);color:var(--plum)}
-.s-film .sound svg{width:20px}
-.s-film .sound .on{display:none}
-.s-film .sound[aria-pressed="true"] .on{display:inline}
-.s-film .sound[aria-pressed="true"] .off{display:none}
+.s-hero .vid{position:absolute;left:600px;top:100px;width:720px;height:405px;border-radius:28px;overflow:hidden;border:6px solid var(--milk);background:var(--milk);box-shadow:0 30px 60px rgba(58,20,34,.35);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .film{display:block;width:100%;height:100%;object-fit:cover}
+.s-hero .sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;color:var(--milk);background:rgba(58,20,34,.72);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.s-hero .sound:hover{background:var(--plum)}
+.s-hero .sound svg{width:18px}
+.s-hero .sound .on{display:none}
+.s-hero .sound[aria-pressed="true"] .on{display:inline}
+.s-hero .sound[aria-pressed="true"] .off{display:none}
 
 /* 2 브랜드 — 왼쪽 열 x160 w784, 오른쪽 열 x976 w784 */
 .s-brand .txt{position:absolute;left:160px;top:200px;width:784px}
@@ -304,10 +300,7 @@ textarea{resize:none;height:64px}
   .note{font-size:13px}
 
   .s-hero .stage{padding-top:96px;text-align:center}
-  .s-hero .cups{left:auto;top:auto;position:relative!important;width:100%!important;max-width:460px;height:min(66vw,400px)!important;margin:0 auto 20px}
-  .s-hero .c1{left:2%;top:6%;width:34%!important}
-  .s-hero .c3{right:2%;top:6%;width:34%!important}
-  .s-hero .c2{left:28%;top:12%;width:44%!important}
+  .s-hero .seoul{height:110px}
   .s-hero .pre{font-size:16px}
   .s-hero .t1{font-size:clamp(34px,10vw,52px);margin:6px 0 22px}
   .s-hero .inner{display:flex;width:100%;max-width:360px;margin:0 auto}
@@ -392,12 +385,11 @@ textarea{resize:none;height:64px}
   .s-ask .map{display:none!important}
 
   /* 모바일 다듬기 */
-  .s-film .film{display:block;width:100%;height:auto!important;aspect-ratio:16/9}
-  .s-film .stage{padding:14px 24px 20px!important;display:flex;justify-content:space-between;align-items:center}
-  .s-film .film-cap{font-size:12px}
-  .s-film .sound{font-size:14px;padding:8px 16px}
+  .s-hero .vid{position:relative!important;left:auto;top:auto;width:100%!important;max-width:460px;height:auto!important;aspect-ratio:16/9;margin:0 auto 22px;border-width:4px;border-radius:20px}
+  .s-hero .sound{position:absolute!important;right:10px;bottom:10px;font-size:13px;padding:7px 12px}
+  .s-hero .sound svg{width:16px}
   .stage{padding-top:88px;padding-bottom:64px}
-  .s-hero .stage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:40px}
+  .s-hero .stage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:110px}
   .s-brand .cup{width:76%!important;max-width:320px;aspect-ratio:1;object-fit:contain;padding:9%}
   .s-char figcaption,.s-wall figcaption{font-size:13px}
   .s-menu .item .en{font-size:12px}
@@ -442,30 +434,22 @@ textarea{resize:none;height:64px}
 <main>
 
 <section class="sec s-hero" id="main" data-label="메인" data-cat="main" data-dark>
+  <img class="seoul" src="assets/seoul-day.svg" alt="" aria-hidden="true">
   <div class="stage">
     <h1 class="sr">아스께끼, 약과 얹은 소프트아이스크림</h1>
-    <div class="cups">
-      <img class="c1" src="assets/cup-hongsi.png" alt="약과를 얹은 홍시 밀크">
-      <img class="c3" src="assets/cup-heuk.png" alt="약과를 얹은 흑임자 밀크">
-      <img class="c2" src="assets/cup-milk.png" alt="약과를 얹은 오리지널 밀크">
+    <div class="vid">
+      <video class="film" src="assets/promo.mp4" autoplay muted loop playsinline preload="auto" aria-label="아스께끼 홍보 영상"></video>
+      <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜기</span></button>
     </div>
     <div class="copy"><div class="inner">
       <p class="pre">약과 얹은 아스께끼, 3월 한 달만</p>
-      <p class="t1">녹기 전에 오세요</p>
+      <p class="t1"><span class="mk">녹기 전에 오세요</span></p>
       <div class="cta">
         <p class="date">롯데월드몰 팝업<i></i>3월 1일 ~ 3월 31일</p>
         <a class="btn fill" href="#menu">메뉴 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a class="btn" href="#order">주문 방법</a>
       </div>
     </div></div>
-  </div>
-</section>
-
-<section class="sec s-film" id="film" data-label="홍보 영상" data-cat="main">
-  <video class="bleed film" src="assets/promo.mp4#t=0.6" muted loop playsinline preload="metadata" aria-label="아스께끼 홍보 영상"></video>
-  <div class="stage">
-    <p class="film-cap">Promotion film</p>
-    <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜기</span></button>
   </div>
 </section>
 
@@ -681,7 +665,7 @@ const navLinks=[...document.querySelectorAll('.gnb nav a[data-cat]')];
 const film=document.querySelector('.film');let filmSeen=false;
 if(film){
   new IntersectionObserver(es=>es.forEach(en=>{filmSeen=en.isIntersecting;if(mq.matches){en.isIntersecting?film.play().catch(()=>{}):film.pause()}}),{threshold:.4}).observe(film);
-  const sb=document.querySelector('.s-film .sound');
+  const sb=document.querySelector('.s-hero .sound');
   sb.addEventListener('click',()=>{film.muted=!film.muted;sb.setAttribute('aria-pressed',String(!film.muted));sb.querySelector('span').textContent=film.muted?'소리 켜기':'소리 끄기';if(!film.muted)film.play().catch(()=>{})});
 }
 let idx=0,lock=false;
@@ -690,7 +674,7 @@ const mark=i=>{
   dotLinks.forEach((a,k)=>a.classList.toggle('on',k===i));
   navLinks.forEach(a=>a.classList.toggle('on',a.dataset.cat===sec.dataset.cat));
   sec.classList.add('in');
-  if(film){if(sec.id==='film'||(mq.matches&&filmSeen))film.play().catch(()=>{});else if(!mq.matches)film.pause()}
+  if(film){if(sec.id==='main'||(mq.matches&&filmSeen))film.play().catch(()=>{});else if(!mq.matches)film.pause()}
   tint();
 };
 const tint=()=>{
