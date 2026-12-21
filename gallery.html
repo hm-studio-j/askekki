@@ -124,7 +124,40 @@ footer .logo{width:180px}
 .slot.empty.full{aspect-ratio:16/5}
 .slot.empty.wide{aspect-ratio:8/3}
 .hl{background:none;padding:0}
-</style>
+/* 이미지 칸을 작게: 본문 폭 1200, 모바일은 3열 */
+:root{--pad:max(20px,calc((100vw - 1200px)/2))}
+.head{padding-top:64px;padding-bottom:28px}
+.group{padding-top:52px;padding-bottom:52px}
+.group header{margin-bottom:24px}
+.grid{gap:16px}
+.slot.empty{font-size:14px;text-align:center;padding:8px;line-height:1.4}
+.slot.empty{aspect-ratio:8/5}
+.slot.empty.full{aspect-ratio:16/3}
+.slot.empty.wide{aspect-ratio:auto}
+.grid.chars{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.chars .slot.empty,.chars .slot{aspect-ratio:1}
+.cups .slot.empty{aspect-ratio:3/2}
+@media (max-width:900px){
+  p,h1,h2{text-wrap:wrap}
+  .head{padding-top:32px;padding-bottom:16px}
+  .group{padding-top:32px;padding-bottom:32px}
+  .head,.group header{gap:6px}
+  .group header{margin-bottom:16px}
+  .group h2 b{font-size:12px;margin-bottom:4px}
+  .head p br,.group header p br{display:none}
+  .tabs a{padding:12px 11px;font-size:15px}
+  .grid,.grid.posters,.grid:not(.posters):not(.chars):not(.cups){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .slot.wide{grid-column:span 2}
+  .slot.empty.wide{aspect-ratio:auto}
+  .grid.chars{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .grid.cups{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cups .slot.empty{aspect-ratio:1}
+  .slot.empty{font-size:12px;gap:4px;padding:4px}
+  .slot.empty svg{width:20px}
+  .note{margin-top:10px;font-size:13px}
+  footer{padding-top:28px;padding-bottom:28px;gap:12px;font-size:13px}
+  footer .logo{width:140px}
+}</style>
 </head>
 <body>
 
@@ -138,7 +171,7 @@ footer .logo{width:180px}
 
 <section class="head">
   <h1><span class="hl">녹기 전에</span> 보는 갤러리</h1>
-  <p>메뉴판과 포스터, 컵, 캐릭터, 팝업 공간과 외벽 디자인을 모았습니다.<br>팝업이 열리면 실제 매장 사진으로 하나씩 채워 갑니다.</p>
+  <p>메뉴판과 포스터, 컵, 캐릭터, 팝업 공간과 외벽 디자인을 모았습니다. <br>팝업이 열리면 실제 매장 사진으로 하나씩 채워 갑니다.</p>
 </section>
 
 <nav class="tabs" aria-label="갤러리 항목">
@@ -158,7 +191,7 @@ footer .logo{width:180px}
 <section class="group" id="menuboard">
   <header>
     <h2><b>MENU BOARD</b>메뉴판과 주문 방법</h2>
-    <p>가로형 메뉴판과 세로형 메뉴판, 주문 방법 안내판입니다.<br>가격은 천 원 단위로 크게 적고 토핑은 세 갈래로 나눴습니다.</p>
+    <p>가로형 메뉴판과 세로형 메뉴판, 주문 방법 안내판입니다. <br>가격은 천 원 단위로 크게 적고 토핑은 세 갈래로 나눴습니다.</p>
   </header>
   <div class="grid">
     <div class="slot empty full">이미지 자리</div>
@@ -185,7 +218,7 @@ footer .logo{width:180px}
 <section class="group" id="cup">
   <header>
     <h2><b>CUP</b>공통 컵 한 종</h2>
-    <p>공통 컵 한 종에 맛과 토핑으로 변화를 줍니다.<br>앞면에는 아스께끼 워드마크를 크게 둘렀습니다.</p>
+    <p>공통 컵 한 종에 맛과 토핑으로 변화를 줍니다. <br>앞면에는 아스께끼 워드마크를 크게 둘렀습니다.</p>
   </header>
   <div class="grid cups four">
     <div class="slot empty">오리지널 밀크</div>
@@ -199,7 +232,7 @@ footer .logo{width:180px}
 <section class="group" id="character">
   <header>
     <h2><b>CHARACTER</b>표정과 맛, 포즈</h2>
-    <p>태극 문양과 작은 꽃을 얹은 소프트아이스크림 캐릭터입니다.<br>표정, 맛, 엿보기 포즈를 컵 스티커와 팝업 연출, 굿즈에 씁니다.</p>
+    <p>태극 문양과 작은 꽃을 얹은 소프트아이스크림 캐릭터입니다. <br>표정, 맛, 엿보기 포즈를 컵 스티커와 팝업 연출, 굿즈에 씁니다.</p>
   </header>
   <div class="grid chars four">
     <div class="slot empty">이미지 자리</div>
@@ -236,7 +269,7 @@ footer .logo{width:180px}
 <section class="group" id="wall">
   <header>
     <h2><b>WALL SHEET</b>팝업 외벽 시트지</h2>
-    <p>스테인리스 외벽에 붙일 아스께끼 핑크 시트지입니다.<br>전면 5700×900, 후면 5700×1200, 좌측 3600×900, 짧은 벽 900×900, 우측 5280×900mm 규격입니다.</p>
+    <p>스테인리스 외벽에 붙일 아스께끼 핑크 시트지입니다. <br>전면 5700×900, 후면 5700×1200, 좌측 3600×900, 짧은 벽 900×900, 우측 5280×900mm 규격입니다.</p>
   </header>
   <div class="grid">
     <div class="slot empty full">전면</div>

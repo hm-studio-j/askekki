@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아스께끼 ASKEKKI | 녹기 전에 오세요</title>
+<title>아스께끼 ASKEKKI | Before it melts</title>
 <meta name="claude:search" content="약과를 얹은 소프트아이스크림 브랜드 아스께끼의 웹사이트 시안입니다. 휠 한 번에 1920×1080 한 화면씩 넘어가는 풀페이지 구조로 흰 바탕의 메인(브랜드 소개와 롯데월드몰 팝업 기간), 캐릭터, 메뉴, 토핑, 주문 방법, 팝업 외벽 그래픽, 문의와 푸터로 구성됩니다. 흰 바탕에 검정 글씨와 실버 면, 직각과 가는 선만 쓰는 미니멀한 화면에 태극을 얹은 아이스크림 캐릭터를 씁니다.">
 
 
@@ -11,17 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아스께끼 ASKEKKI">
 <meta property="og:url" content="https://askekki.com/">
-<meta property="og:title" content="아스께끼 ASKEKKI | 녹기 전에 오세요">
+<meta property="og:title" content="아스께끼 ASKEKKI | Before it melts">
 <meta property="og:description" content="저지밀크 소프트아이스크림에 약과를 얹은 아스께끼. 오리지널·홍시·흑임자 밀크 세 가지 맛과 토핑, 3월 팝업 안내.">
-<meta property="og:image" content="https://askekki.com/assets/og-image-pink.jpg">
+<meta property="og:image" content="https://askekki.com/assets/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="아스께끼 로고와 홍시·오리지널·흑임자 밀크 캐릭터 세 명, 녹기 전에 오세요">
+<meta property="og:image:alt" content="아스께끼 로고와 홍시·오리지널·흑임자 밀크 캐릭터 세 명, Before it melts">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="아스께끼 ASKEKKI | 녹기 전에 오세요">
+<meta name="twitter:title" content="아스께끼 ASKEKKI | Before it melts">
 <meta name="twitter:description" content="저지밀크 소프트아이스크림에 약과를 얹은 아스께끼. 3월 한 달 팝업.">
-<meta name="twitter:image" content="https://askekki.com/assets/og-image-pink.jpg">
+<meta name="twitter:image" content="https://askekki.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://askekki.com/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -475,7 +475,114 @@ input,select,textarea{border-bottom-width:1px}
   .s-menu .item{display:block;text-align:center}
   .s-char .grid{grid-template-columns:repeat(4,1fr)}
 }
-</style>
+/* 데스크톱 브랜드 사진 축소 */
+@media (min-width:1101px) and (min-height:621px){
+  .s-brand .disc{left:1098px;top:257px;width:540px;height:540px}
+  .s-brand .cup{left:1198px;top:309px;width:340px}
+  .s-brand .peek{left:1547px;top:670px;width:160px}
+  .s-brand .name{top:830px}
+}
+
+/* 모바일 간격 정리: 섹션 여백을 절반으로, 메뉴는 사진 왼쪽 글 오른쪽 */
+@media (max-width:1100px), (max-height:620px){
+  .stage{padding-top:44px;padding-bottom:44px}
+  .s-hero .stage{min-height:0;display:block;padding-top:84px;padding-bottom:36px}
+  .gnb nav{max-height:calc(100dvh - 64px);overflow-y:auto}
+  .s-top .sig{margin-top:28px}
+  .s-wall .swipe{color:var(--silver)}
+  .s-top .sig img{width:min(44%,240px);margin:14px auto 18px}
+  .s-top .sig ol{grid-template-columns:1fr 1fr;column-gap:24px}
+}
+@media (max-width:819px){
+  p,h2,h3,li{text-wrap:wrap}
+  .lead,.s-order .steps p,.s-wall .note{text-wrap:pretty}
+  .s-brand .name,.s-top .sig .note{text-wrap:balance}
+  .stage{padding:40px 20px}
+  .s-hero .stage{padding:80px 20px 32px}
+  .s-hero .vid{max-width:none;margin-bottom:18px}
+  .s-hero .inner{max-width:none}
+  .s-hero .pre{font-size:15px}
+  .s-hero .t1{margin:2px 0 16px}
+  .kicker{font-size:12px}
+  .h2,.s-brand .h2{font-size:clamp(26px,7.4vw,38px)}
+  .lead{font-size:15px;line-height:1.55}
+
+  .s-brand .h2{margin:8px 0 12px}
+  .s-brand .lead+.lead{margin-top:8px}
+  .s-brand .points{margin-top:22px;gap:14px 16px}
+  .s-brand .points li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding-top:12px}
+  .s-brand .points svg{width:28px;height:28px;margin:0;grid-row:span 2}
+  .s-brand .points b{font-size:16px;line-height:1.3}
+  .s-brand .points span{font-size:12.5px;line-height:1.35}
+  .s-brand .points .bar{margin:0 .15em}
+  .s-brand .cup{width:100%!important;max-width:none;aspect-ratio:16/10;padding:14px;margin-top:22px}
+  .s-brand .name{margin-top:12px;font-size:13px}
+
+  .s-char .h2{margin:8px 0 12px}
+  .s-char .logo{width:62%!important;margin:20px 0 14px}
+  .s-char dl{font-size:14px;row-gap:4px;padding-top:12px;grid-template-columns:60px 1fr}
+  .s-char .grid{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+  .s-char figure{aspect-ratio:1/1.1;padding:6px;gap:2px}
+  .s-char figure img{width:auto;height:62%}
+  .s-char figcaption{font-size:12px;line-height:1.3}
+
+  .s-menu .items{gap:0;margin-top:18px}
+  .s-menu .item{display:grid;grid-template-columns:128px 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:18px;padding:14px 0;text-align:left}
+  .s-menu .item:last-child{border-bottom:1px solid var(--plum)}
+  .s-menu .item .pic{grid-column:1;grid-row:1/-1;height:128px}
+  .s-menu .item .pic img{height:108px;width:auto}
+  .s-menu .item .en,.s-menu .item h3,.s-menu .item .p,.s-menu .item .d{grid-column:2}
+  .s-menu .item .en{grid-row:2;margin:0;font-size:11px;letter-spacing:.1em}
+  .s-menu .item h3{grid-row:3;font-size:20px;margin-top:2px}
+  .s-menu .item .p{grid-row:4;font-size:22px;margin-top:2px}
+  .s-menu .item .d{grid-row:5;margin-top:4px}
+
+  .s-top .price{font-size:16px;margin:4px 0 16px}
+  .s-top .lists{gap:16px;padding-top:18px}
+  .s-top .lists h3{margin-bottom:6px;font-size:16px}
+  .s-top .lists ul{line-height:1.65}
+  .s-top .sig{margin-top:24px;padding:20px 16px}
+  .s-top .sig img{width:44%;margin:12px auto 14px}
+  .s-top .sig ol{grid-template-columns:1fr 1fr;column-gap:16px}
+  .s-top .sig li{padding:10px 0}
+  .s-top .sig li b{font-size:16px}
+  .s-top .sig li em,.s-top .sig li span{font-size:13px;line-height:1.45}
+  .s-top .sig .note{padding-top:12px;font-size:13px}
+
+  .s-order .head-lead{margin:8px 0 16px}
+  .s-order .flow{margin:0;padding:12px 0 14px;gap:2px 8px;font-size:14px;border-bottom:0}
+  .s-order .steps{gap:0}
+  .s-order .steps li{padding:16px 0}
+  .s-order .steps li{min-height:112px}
+  .s-order .steps li:last-child{padding-bottom:0;min-height:96px}
+  .s-order .steps li:last-child img{bottom:0!important}
+  .s-order .steps .no{font-size:12px;padding:2px 10px}
+  .s-order .steps h3{font-size:20px;margin:8px 0 2px}
+  .s-order .steps p{font-size:14px}
+  .s-order .steps img{width:76px;bottom:14px}
+
+  .s-wall .lead{margin:8px 0 14px}
+  .s-wall .swipe{margin-bottom:8px}
+  .s-wall figure{margin:0 -20px 10px;padding:0 20px}
+  .s-wall figure img{height:130px!important}
+  .s-wall .foot-row{gap:12px;margin-top:8px}
+
+  .s-ask .stage{padding-bottom:0}
+  .s-ask .side{flex-direction:row;align-items:center;gap:12px;padding:20px 18px}
+  .s-ask .side h2{font-size:23px;margin-bottom:8px}
+  .s-ask .side p{font-size:14px;line-height:1.5}
+  .s-ask .side p br{display:none}
+  .s-ask .side img{width:84px;flex:none}
+  .s-ask form{padding:18px;gap:14px}
+  label{gap:2px;font-size:14px}
+  input,select,textarea{font-size:16px;padding:9px 0}
+  .agree{gap:14px}
+  .agree label{margin-top:8px;min-height:32px}
+  .done:empty{display:none}
+  .s-ask .pol{margin:32px -20px 0;padding:6px 20px}
+  .s-ask .info{margin:0 -20px;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
+  .s-ask .info .row1{margin-bottom:20px}
+}</style>
 </head>
 <body>
 
@@ -500,7 +607,7 @@ input,select,textarea{border-bottom-width:1px}
     <div class="stage">
     <h1 class="sr">아스께끼, 약과 얹은 소프트아이스크림</h1>
     <div class="vid">
-      <video class="film" src="assets/promo.mp4" autoplay muted loop playsinline preload="auto" aria-label="아스께끼 홍보 영상"></video>
+      <video class="film" autoplay muted loop playsinline preload="auto" aria-label="아스께끼 홍보 영상"><source src="assets/promo-mobile.mp4" type="video/mp4" media="(max-width:819px)"><source src="assets/promo.mp4" type="video/mp4"></video>
       <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜기</span></button>
     </div>
     <div class="copy"><div class="inner">
@@ -639,7 +746,7 @@ input,select,textarea{border-bottom-width:1px}
     <h2 class="h2">시트지 디자인</h2>
     <p class="lead">롯데월드몰 팝업 외벽에 붙일 시트지 디자인입니다.</p>
     <p class="swipe">옆으로 밀어서 전체 보기 →</p>
-    <figure class="f1"><img src="assets/gallery/wall-front.jpg" alt="검정 아스께끼 로고와 메뉴 가격, 녹기 전에 오세요, 3월 1일부터 3월 31일 문구를 넣은 팝업 전면 외벽 시트지 시안"><figcaption>전면 5700×900</figcaption></figure>
+    <figure class="f1"><img src="assets/gallery/wall-front.jpg" alt="검정 아스께끼 로고와 메뉴 가격, Before it melts, 3월 1일부터 3월 31일 문구를 넣은 팝업 전면 외벽 시트지 시안"><figcaption>전면 5700×900</figcaption></figure>
     <div class="foot-row">
       <p class="note">외벽 이미지는 디자인 시안입니다. 실측과 시공 일정에 맞춰 확정합니다.</p>
       <a class="see" href="gallery.html#wall">외벽·메뉴판 디자인 더 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -654,7 +761,7 @@ input,select,textarea{border-bottom-width:1px}
     <div class="side">
       <div>
         <h2>팝업·제휴 문의</h2>
-        <p>팝업 입점, 협업, 단체 주문 등 궁금하신 점을 남겨 주세요.<br>작성하신 내용은 메일로 전달되며,<br>확인 후 연락드리겠습니다.</p>
+        <p>팝업 입점, 협업, 단체 주문 등 궁금하신 점을 남겨 주세요. <br>작성하신 내용은 메일로 전달되며, <br>확인 후 연락드리겠습니다.</p>
       </div>
       <img src="assets/char-happy.png" alt="" aria-hidden="true">
     </div>
