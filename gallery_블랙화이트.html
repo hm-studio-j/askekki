@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아스께끼 ASKEKKI | 갤러리</title>
+<meta name="description" content="아스께끼 디자인 갤러리. 메뉴판과 포스터, 컵, 캐릭터, 팝업 공간, 외벽 시트지, 시즌 그래픽, 카드뉴스.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아스께끼 ASKEKKI">
+<meta property="og:url" content="https://hm-studio-j.github.io/askekki/gallery.html">
+<meta property="og:title" content="아스께끼 ASKEKKI | 갤러리">
+<meta property="og:description" content="아스께끼 메뉴판, 포스터, 컵, 캐릭터, 팝업 공간과 외벽 디자인 모음.">
+<meta property="og:image" content="https://hm-studio-j.github.io/askekki/assets/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hm-studio-j.github.io/askekki/gallery.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+<style>
+/*
+  디자인 갤러리. 메인과 같은 색과 서체. 본문 폭 1600(좌우 여백 160 기준), 3열 격자.
+  이미지를 넣을 때: 빈 칸(<div class="slot empty">…</div>)을
+  <div class="slot empty">이미지 자리</div> 로 바꾸면 된다.
+*/
+:root{--milk:#FFFFFF;--milk2:#F4F5F6;--plum:#111111;--plum2:#111111;--pink:#111111;--deep:#111111;--face:#E4E6E9;--hl:#C9CCD1;--line:#E4E6E9;--sub:#5F6368;
+  --kr:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;--pad:clamp(20px,8.3vw,160px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:var(--kr);color:var(--plum);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) fixed,var(--milk) none;background-size:auto,320px;word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2{line-height:1.15;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+p{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .08em}
+
+.gnb{position:sticky;top:0;z-index:20;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:var(--milk);border-bottom:1px solid var(--line)}
+.gnb .logo img{width:160px}
+.gnb .right{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:700}
+.gnb .back{display:inline-flex;align-items:center;gap:8px}
+.gnb .back svg{width:18px}
+.gnb .ask{border:1.5px solid var(--plum);border-radius:999px;padding:9px 20px}
+.gnb .ask:hover{background:var(--face);border-color:var(--face);color:var(--plum)}
+
+.head{padding:88px var(--pad) 40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+.head h1{font-size:clamp(36px,4.4vw,64px)}
+.head p{font-size:18px;color:var(--sub)}
+
+.tabs{position:sticky;top:80px;z-index:15;background:var(--milk);border-bottom:2px solid var(--plum);padding:0 var(--pad);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:16px 18px;font-size:16px;font-weight:700;color:#6B6E73;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs a:first-child{padding-left:0}
+.tabs a.on,.tabs a:hover{color:var(--pink);border-bottom-color:var(--pink)}
+
+.group{padding:72px var(--pad);border-bottom:1px solid var(--line)}
+.group.dark{background:var(--plum);color:var(--milk);border-bottom:0}
+.group.pink{background:var(--face);color:var(--plum);border-bottom:0}
+.group header{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:32px}
+.group h2{font-size:clamp(28px,3vw,44px)}
+.group h2 b{display:block;font-weight:800;font-size:.4em;letter-spacing:.16em;margin-bottom:10px;color:var(--pink)}
+.group.dark h2 b{color:var(--hl)}
+.group.pink h2 b{color:var(--deep)}
+.group header p{font-size:17px;color:var(--sub)}
+.group.dark header p{color:#C9CCD1}
+.group.pink header p{color:#33363A}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slot{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.slot img{width:100%;height:auto}
+.slot.pad img{padding:20px;object-fit:contain}
+.slot.wide{grid-column:span 2}
+.slot.full{grid-column:1/-1}
+.slot figcaption{position:absolute;left:12px;top:10px;font-size:13px;font-weight:800;color:var(--pink);background:rgba(255,255,255,.94);padding:3px 10px;border-radius:999px}
+.slot.empty{aspect-ratio:4/3;background:transparent;border:1.5px dashed #C9CCD1;gap:8px;color:#6B6E73;font-size:15px;font-weight:600}
+.slot.empty svg{width:28px;opacity:.7}
+.dark .slot,.pink .slot{border-color:transparent}
+.dark .slot.empty{border-color:#5F6368;color:#9EA1A6}
+.grid.chars{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.chars .slot{aspect-ratio:1;background:#fff}
+@media (max-width:900px){.grid.chars{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.chars .slot img{width:72%}
+.cups .slot{background:var(--milk);aspect-ratio:4/5}
+.cups .slot img{width:80%}
+.note{margin-top:16px;font-size:14px;color:#6B6E73}
+.dark .note{color:#9EA1A6}
+.pink .note{color:#33363A}
+
+footer{background:var(--plum);color:#A9ACB1;padding:48px var(--pad);font-size:14px;line-height:1.75;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer .logo{width:180px}
+.bar{display:inline-block;width:1.5px;height:.8em;background:currentColor;opacity:.4;margin:0 .35em;vertical-align:-.06em}
+.nw{white-space:nowrap}
+
+@media (max-width:900px){
+  .gnb{height:64px}
+  .gnb .logo img{width:124px}
+  .gnb .back span{display:none}
+  .gnb .right{gap:16px}
+  .tabs{top:64px}
+  html{scroll-padding-top:120px}
+  .head,.group header{grid-template-columns:1fr;gap:12px}
+  .head{padding-top:56px}
+  .group{padding:48px var(--pad)}
+  .grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .slot.wide{grid-column:1/-1}
+  .slot figcaption{font-size:11px;left:8px;top:6px}
+  footer .bar,footer p br{display:none}
+  footer .nw{display:block}
+}
+@media (max-width:520px){
+  .grid.posters{grid-template-columns:1fr 1fr}
+  .grid:not(.posters):not(.chars):not(.cups){grid-template-columns:1fr}
+  .head p,.group header p{font-size:15px}
+}
+/* 블랙 화이트 미니멀 */
+.slot,.slot figcaption,.gnb .ask,a.btn,.tabs a{border-radius:0!important}
+.slot.empty{border-width:1px;border-style:solid;background:#F4F5F6}
+.dark .slot.empty{background:transparent}
+.slot.empty.full{aspect-ratio:16/5}
+.slot.empty.wide{aspect-ratio:8/3}
+.hl{background:none;padding:0}
+</style>
+</head>
+<body>
+
+<header class="gnb">
+  <a class="logo" href="index_블랙화이트.html" aria-label="아스께끼 메인으로"><img src="assets/logo-black.png" alt="아스께끼 ASKEKKI"></a>
+  <div class="right">
+    <a class="back" href="index_블랙화이트.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>메인으로</span></a>
+    <a class="ask" href="index_블랙화이트.html#ask">문의</a>
+  </div>
+</header>
+
+<section class="head">
+  <h1><span class="hl">녹기 전에</span> 보는 갤러리</h1>
+  <p>메뉴판과 포스터, 컵, 캐릭터, 팝업 공간과 외벽 디자인을 모았습니다.<br>팝업이 열리면 실제 매장 사진으로 하나씩 채워 갑니다.</p>
+</section>
+
+<nav class="tabs" aria-label="갤러리 항목">
+  <a href="#menuboard">메뉴판</a>
+  <a href="#poster">포스터</a>
+  <a href="#cup">컵</a>
+  <a href="#character">캐릭터</a>
+  <a href="#space">팝업 공간</a>
+  <a href="#wall">외벽 시트지</a>
+  <a href="#season">시즌 그래픽</a>
+  <a href="#sns">카드뉴스</a>
+  <a href="#photo">현장 사진</a>
+</nav>
+
+<main>
+
+<section class="group" id="menuboard">
+  <header>
+    <h2><b>MENU BOARD</b>메뉴판과 주문 방법</h2>
+    <p>가로형 메뉴판과 세로형 메뉴판, 주문 방법 안내판입니다.<br>가격은 천 원 단위로 크게 적고 토핑은 세 갈래로 나눴습니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty full">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+  </div>
+</section>
+
+<section class="group pink" id="poster">
+  <header>
+    <h2><b>POSTER</b>맛별 포스터</h2>
+    <p>맛마다 한 장씩 만든 포스터입니다. 형광펜 같은 핑크 띠 위에 맛 이름을 크게 적었습니다.</p>
+  </header>
+  <div class="grid posters">
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty full">이미지 자리</div>
+  </div>
+  <p class="note">포스터와 패널은 디자인 시안입니다.</p>
+</section>
+
+<section class="group" id="cup">
+  <header>
+    <h2><b>CUP</b>공통 컵 한 종</h2>
+    <p>공통 컵 한 종에 맛과 토핑으로 변화를 줍니다.<br>앞면에는 아스께끼 워드마크를 크게 둘렀습니다.</p>
+  </header>
+  <div class="grid cups four">
+    <div class="slot empty">오리지널 밀크</div>
+    <div class="slot empty">홍시 밀크</div>
+    <div class="slot empty">흑임자 밀크</div>
+    <div class="slot empty">시그니처 (개발 중)</div>
+  </div>
+  <p class="note">컵 사진은 연출 이미지입니다.</p>
+</section>
+
+<section class="group" id="character">
+  <header>
+    <h2><b>CHARACTER</b>표정과 맛, 포즈</h2>
+    <p>태극 문양과 작은 꽃을 얹은 소프트아이스크림 캐릭터입니다.<br>표정, 맛, 엿보기 포즈를 컵 스티커와 팝업 연출, 굿즈에 씁니다.</p>
+  </header>
+  <div class="grid chars four">
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">밀크</div>
+    <div class="slot empty">홍시</div>
+    <div class="slot empty">흑임자</div>
+    <div class="slot empty">엿보기</div>
+  </div>
+</section>
+
+<section class="group dark" id="space">
+  <header>
+    <h2><b>POP-UP SPACE</b>팝업 공간</h2>
+    <p>롯데월드몰 팝업을 위한 캐노피형 부스와 한옥 연출 시안입니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty full">캐노피형 팝업</div>
+    <div class="slot empty full">한옥 연출</div>
+  </div>
+  <p class="note">공간 이미지는 AI 생성 이미지를 바탕으로 만든 디자인 시안입니다.</p>
+</section>
+
+<section class="group" id="wall">
+  <header>
+    <h2><b>WALL SHEET</b>팝업 외벽 시트지</h2>
+    <p>스테인리스 외벽에 붙일 아스께끼 핑크 시트지입니다.<br>전면 5700×900, 후면 5700×1200, 좌측 3600×900, 짧은 벽 900×900, 우측 5280×900mm 규격입니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty full">전면</div>
+    <div class="slot empty full">후면 (검은 칸은 TV 자리)</div>
+    <div class="slot empty wide">좌측</div>
+    <div class="slot empty">짧은 벽</div>
+    <div class="slot empty full">우측</div>
+  </div>
+  <p class="note">외벽 이미지는 디자인 시안입니다. 실측과 시공 일정에 맞춰 확정합니다.</p>
+</section>
+
+<section class="group" id="season">
+  <header>
+    <h2><b>SEASON</b>시즌 테마 그래픽</h2>
+    <p>계절과 시간대에 맞춰 바꿔 걸 수 있는 외벽 테마 그래픽입니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty full">서울 낮</div>
+    <div class="slot empty full">가을 감나무</div>
+    <div class="slot empty full">밤 달빛</div>
+    <div class="slot empty full">겨울 설경</div>
+  </div>
+</section>
+
+<section class="group" id="sns">
+  <header>
+    <h2><b>CARD NEWS</b>카드뉴스</h2>
+    <p>SNS에 올릴 카드뉴스입니다. 공식 계정이 열리면 이곳에 연결합니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty">이미지 자리</div>
+    <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>팝업 안내 카드 준비 중</div>
+  </div>
+</section>
+
+<section class="group dark" id="photo">
+  <header>
+    <h2><b>ON SITE</b>현장 사진</h2>
+    <p>팝업이 열리면 실제 매장과 메뉴 사진을 이곳에 모읍니다.</p>
+  </header>
+  <div class="grid">
+    <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>이미지 준비 중</div>
+    <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>이미지 준비 중</div>
+    <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>이미지 준비 중</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <img class="logo" src="assets/logo-cream.png" alt="아스께끼 ASKEKKI">
+    <p style="margin-top:16px"><span class="nw">케이 로건(Logan)</span> <i class="bar" aria-hidden="true"></i> <span class="nw">대표자 이성일</span> <i class="bar" aria-hidden="true"></i> <span class="nw">사업자등록번호 301-37-28983</span><br>경기도 의정부시 신흥로 265, 5층</p>
+  </div>
+  <p>© 2026 ASKEKKI. All rights reserved.</p>
+</footer>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('.tabs a')];
+const groups=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+const bar=document.querySelector('.tabs');
+const on=id=>tabs.forEach(a=>{const m=a.getAttribute('href')==='#'+id;a.classList.toggle('on',m);
+  if(m&&bar.scrollWidth>bar.clientWidth){const x=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,x),behavior:'smooth'})}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+groups.forEach(g=>io.observe(g));
+if(location.hash)on(location.hash.slice(1));
+const back=document.querySelector('.back');
+back.addEventListener('click',e=>{
+  let fromMain=false;
+  try{const r=new URL(document.referrer);fromMain=r.origin===location.origin&&/(\/|index\.html)$/.test(r.pathname)}catch(_){}
+  if(fromMain&&history.length>1){e.preventDefault();history.back()}
+});
+tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const g=document.querySelector(a.getAttribute('href'));const top=g.getBoundingClientRect().top+scrollY-(document.querySelector('.gnb').offsetHeight+bar.offsetHeight);scrollTo({top,behavior:'smooth'});history.replaceState(null,'',a.getAttribute('href'))}));
+}
+</script>
+</body>
+</html>
