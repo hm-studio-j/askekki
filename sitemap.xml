@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hm-studio-j.github.io/askekki/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://askekki.com/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
-    <loc>https://hm-studio-j.github.io/askekki/gallery.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://askekki.com/gallery.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://askekki.com/faq.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

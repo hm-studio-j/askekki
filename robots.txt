@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hm-studio-j.github.io/askekki/sitemap.xml
+Sitemap: https://askekki.com/sitemap.xml
