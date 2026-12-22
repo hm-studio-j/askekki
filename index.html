@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>아스께끼 ASKEKKI | Before it melts</title>
-<meta name="claude:search" content="서울우유 저지밀크를 쓰는 프리미엄 소프트아이스크림 브랜드 아스께끼의 웹사이트 시안입니다. 휠 한 번에 1920×1080 한 화면씩 넘어가는 풀페이지 구조로 흰 바탕의 메인(브랜드 소개와 롯데월드몰 팝업 기간), 캐릭터, 메뉴, 토핑, 주문 방법, 문의와 푸터로 구성됩니다. 흰 바탕에 검정 글씨와 실버 면, 직각과 가는 선만 쓰는 미니멀한 화면에 태극을 얹은 아이스크림 캐릭터를 씁니다.">
+<meta name="claude:search" content="서울우유 저지밀크를 쓰는 프리미엄 소프트아이스크림 브랜드 아스께끼의 웹사이트입니다. 첫 화면은 브랜드 소개와 영상, 롯데월드몰 팝업 기간이고 이어서 메뉴와 가격, 주문 방법, 문의가 나옵니다. 흰 바탕에 검정 글씨와 실버 면을 씁니다.">
 
 
-<meta name="description" content="서울우유 저지밀크 100%로 만든 프리미엄 소프트아이스크림, 아스께끼. 오리지널·홍시·흑임자 밀크 세 가지 맛과 토핑, 주문 방법, 3월 팝업 안내.">
+<meta name="description" content="서울우유 저지밀크 100%로 만든 프리미엄 소프트아이스크림, 아스께끼. 오리지널·홍시·흑임자 밀크 세 가지 맛의 가격과 주문 방법, 3월 팝업 안내.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아스께끼 ASKEKKI">
 <meta property="og:url" content="https://askekki.com/">
@@ -53,11 +53,8 @@ main.still{transition:none}
 .sec{position:relative;height:100vh;overflow:hidden}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(var(--gx),var(--gy)) scale(var(--s));transform-origin:0 0}
 .bleed{position:absolute;left:0;right:0}
-.sesame{background-color:var(--milk);background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url(assets/sesame-v2.svg);background-size:auto,calc(320px*var(--s))}
 
 /* 형광펜 */
-.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.kicker{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
 
 /* 상단 메뉴 */
 .gnb{position:fixed;inset:0 0 auto 0;z-index:30;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gx) + 160px*var(--s));color:var(--plum);transition:color .3s}
@@ -105,112 +102,13 @@ body.dark .gnb .logo .lt{opacity:1}
 .h2{font-size:64px;line-height:1.14}
 .lead{font-size:20px;color:var(--sub);line-height:1.6}
 .note{font-size:16px;color:var(--sub);margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-weight:700;padding:15px 28px;border:2px solid var(--plum);border-radius:999px;transition:.2s}
-.btn:hover{background:var(--plum);color:var(--milk)}
-.btn.fill{background:var(--aqua);border-color:var(--aqua);color:var(--plum)}
-.btn.fill:hover{background:var(--plum);border-color:var(--plum)}
-.btn svg{width:20px}
-.btn.soon{border-style:dashed;border-color:#C9B3BC;color:#9A8790;cursor:default}
-.btn.soon:hover{background:none;color:#9A8790}
 
-/* 1 메인 (핑크, 가운데 정렬) */
-.s-hero{background:var(--milk);color:var(--plum)}
-.s-hero .seoul{position:absolute;left:0;bottom:0;width:100%;height:min(12.5vw,22vh);object-fit:cover;object-position:center bottom;pointer-events:none}
-.s-hero .mk{background:linear-gradient(transparent 62%,var(--aqua) 62%,var(--aqua) 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.s-hero .copy{position:absolute;left:160px;top:532px;width:1600px;text-align:center;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
-.s-hero .pre{font-size:22px;font-weight:800;color:var(--pink)}
-.s-hero .t1{font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1.15;margin:6px 0 24px}
-.s-hero .inner{display:inline-flex;flex-direction:column;align-items:stretch}
-.s-hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.s-hero .date{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:14px;background:var(--aqua);color:var(--plum);font-size:22px;font-weight:800;height:60px;padding:0 30px;border-radius:999px}
-.s-hero .date i{width:1.5px;height:18px;background:currentColor;opacity:.4}
-.s-hero .btn{justify-content:center;border-color:var(--plum);height:60px;padding:0 28px;font-size:19px}
-.s-hero .btn:hover{background:var(--plum);color:var(--milk)}
-.s-hero .btn.fill{background:var(--plum);border-color:var(--plum);color:var(--milk)}
-.s-hero .btn.fill:hover{background:var(--milk);border-color:var(--milk);color:var(--plum)}
 
-/* 영상 */
-.s-hero .vid{position:absolute;left:600px;top:100px;width:720px;height:405px;border-radius:28px;overflow:hidden;border:6px solid var(--aqua);background:var(--aqua);box-shadow:0 30px 60px rgba(17,17,17,.35);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.s-hero .film{display:block;width:100%;height:100%;object-fit:cover}
-.s-hero .sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;color:var(--milk);background:rgba(17,17,17,.72);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-.s-hero .sound:hover{background:var(--plum)}
-.s-hero .sound svg{width:18px}
-.s-hero .sound .on{display:none}
-.s-hero .sound[aria-pressed="true"] .on{display:inline}
-.s-hero .sound[aria-pressed="true"] .off{display:none}
 
-/* 2 브랜드 — 왼쪽 열 x160 w784, 오른쪽 열 x976 w784 */
-.s-brand .txt{position:absolute;left:160px;top:233px;width:784px}
-.s-brand .h2{font-size:72px;margin:18px 0 30px}
-.s-brand .lead+.lead{margin-top:12px}
-.s-brand .points{position:absolute;left:160px;top:685px;width:784px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none}
-.s-brand .points li{border-top:2px solid var(--plum);padding-top:18px}
-.s-brand .points svg{width:40px;height:40px;margin-bottom:10px}
-.s-brand .points b{display:block;font-size:20px}
-.s-brand .points span{font-size:15px;color:var(--sub)}
-.s-brand .disc{position:absolute;left:1048px;top:207px;width:640px;height:640px;border-radius:50%;background:var(--aqua)}
-.s-brand .cup{position:absolute;left:1168px;top:269px;width:400px;filter:drop-shadow(0 30px 34px rgba(17,17,17,.3))}
-.s-brand .peek{position:absolute;left:1580px;top:697px;width:190px}
-.s-brand .name{position:absolute;left:976px;top:887px;width:784px;text-align:center;font-size:17px;color:var(--sub)}
 
-/* 3 캐릭터 */
-.s-char .txt{position:absolute;left:160px;top:259px;width:720px}
-.s-char .h2{margin:0 0 28px}
-.s-char .kicker{line-height:1}
-.s-char .logo{width:520px;margin:44px 0 26px}
-.s-char dl{display:grid;grid-template-columns:96px 1fr;row-gap:10px;font-size:17px;border-top:2px solid var(--plum);padding-top:18px;width:620px}
-.s-char dt{font-weight:800}
-.s-char dd{color:var(--sub)}
-.s-char .grid{position:absolute;left:976px;top:259px;width:784px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.s-char figure{aspect-ratio:1;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
-.s-char figure img{height:132px;width:auto}
-.s-char figcaption{font-size:14px;font-weight:700;color:var(--sub)}
 
-/* 4 메뉴 */
-.s-menu .head{position:absolute;left:160px;top:207px;width:1600px}
-.s-menu .head .lead{margin-top:16px}
-.s-menu .items{position:absolute;left:160px;top:397px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.s-menu .item{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:30px 32px 34px;text-align:center;position:relative}
-.s-menu .item .pic{height:290px;display:flex;align-items:flex-end;justify-content:center}
-.s-menu .item .pic img{height:280px;width:auto;filter:drop-shadow(0 20px 22px rgba(17,17,17,.14))}
-.s-menu .item .en{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--pink);margin-top:22px;line-height:1.3}
-.s-menu .item h3{font-size:36px;line-height:1.15;margin:4px 0 0}
-.s-menu .item .p{font-size:42px;font-weight:900;color:var(--pink);letter-spacing:-0.02em;line-height:1.1}
-.s-menu .item .d{font-size:17px;color:var(--sub);margin-top:6px;line-height:1.4}
-.s-menu .item .ch{position:absolute;right:20px;top:20px;width:96px}
-.s-menu .note{position:absolute;left:160px;top:900px;width:1600px;margin:0;text-align:center}
 
-/* 5 토핑 */
-.s-top{background:var(--aqua);color:var(--plum)}
-.s-top .h2{position:absolute;left:160px;top:367px}
-.s-top .price{position:absolute;left:160px;top:469px;font-size:28px;font-weight:800;color:var(--deep)}
-.s-top .lists{position:absolute;left:160px;top:550px;width:784px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--plum);padding-top:30px}
-.s-top .lists .two{grid-column:span 2}
-.s-top .lists h3{font-size:21px;color:var(--deep);margin-bottom:14px}
-.s-top .lists ul{list-style:none;font-size:18px;line-height:1.85;color:var(--plum)}
-.s-top .lists .two ul{columns:2;column-gap:28px}
-.s-top .base{position:absolute;left:160px;top:850px;width:784px;font-size:17px;color:var(--sub);line-height:1.6}
-.s-top .sig{position:absolute;left:976px;top:195px;height:730px;width:784px;background:var(--milk);color:var(--plum);border-radius:28px;padding:44px 52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.s-top .sig .tt{display:flex;align-items:center;justify-content:center;gap:14px}
-.s-top .sig .tt h3{font-size:30px}
-.s-top .sig .tag{font-size:14px;font-weight:800;color:var(--pink);border:1.5px solid var(--pink);border-radius:999px;padding:3px 12px}
-.s-top .sig img{width:300px;margin:22px auto 26px}
-.s-top .sig ol{list-style:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);column-gap:20px}
-.s-top .sig li{padding:16px 0;border-top:1px solid var(--aqua)}
-.s-top .sig li b{display:block;font-size:22px}
-.s-top .sig li em{display:block;font-style:normal;font-size:14px;font-weight:800;color:var(--pink)}
-.s-top .sig li span{display:block;font-size:16px;color:var(--sub)}
-.s-top .sig .note{width:100%;margin-top:0;padding-top:16px;border-top:1px solid var(--aqua);font-size:15px}
 
-/* 6 주문 방법 */
-.s-order .h2{position:absolute;left:160px;top:218px}
-.s-order .head-lead{position:absolute;left:160px;top:308px;width:1000px}
-.s-order .steps{position:absolute;left:160px;top:533px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none}
-.s-order .steps li{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:36px 40px;min-height:370px;position:relative}
-.s-order .steps .no{display:inline-block;background:var(--aqua);color:var(--plum);font-size:15px;font-weight:800;letter-spacing:.06em;padding:5px 16px;border-radius:999px}
-.s-order .steps h3{font-size:34px;margin:22px 0 12px}
-.s-order .steps p{font-size:18px;color:var(--sub);line-height:1.55;width:300px}
-.s-order .steps img{position:absolute;right:28px;bottom:26px;width:150px}
 
 /* 9 문의와 푸터 */
 .s-ask .side{position:absolute;left:160px;top:128px;width:512px;height:552px;border-radius:var(--r) 0 0 var(--r);background:var(--aqua);color:var(--plum);padding:52px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -243,10 +141,6 @@ textarea{resize:none;height:64px}
 .s-ask .info .klogan{height:22px;width:auto;margin-right:14px;filter:invert(1) brightness(1.9)}
 .s-ask .info .mail{color:var(--milk);text-decoration:underline;text-underline-offset:3px}
 .s-ask .info span{margin-right:16px}
-.s-ask .map{position:absolute;left:1040px;top:820px;width:684px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
-.s-ask .map h4{font-size:17px;color:var(--milk);font-weight:700;margin-bottom:14px}
-.s-ask .map a{display:block;font-size:15px;color:#C2ADB5;line-height:1.8;white-space:nowrap}
-.s-ask .map a:hover{color:var(--milk)}
 
 /* 폭 1100px 이하 또는 높이 620px 이하: 한 열 일반 스크롤 */
 @media (max-width:1100px), (max-height:620px){
@@ -255,7 +149,6 @@ textarea{resize:none;height:64px}
   body{overflow-x:clip;overflow-y:auto;background:var(--milk)}
   main{position:static;transform:none!important;transition:none}
   .sec{height:auto;overflow:visible}
-  .sesame{background-color:var(--milk);background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url(assets/sesame-v2.svg);background-size:auto,calc(320px*var(--s))}
   .lead br{display:none}
   .stage{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;max-width:760px;margin:0 auto;padding:104px 24px 72px}
   .stage>*:not(.sr){position:static!important;width:auto!important;height:auto!important}
@@ -282,64 +175,11 @@ textarea{resize:none;height:64px}
   .lead{font-size:16px}
   .note{font-size:13px}
 
-  .s-hero .stage{padding-top:96px;text-align:center}
-  .s-hero .seoul{height:110px}
-  .s-hero .pre{font-size:16px}
-  .s-hero .t1{font-size:clamp(34px,10vw,52px);margin:6px 0 22px}
-  .s-hero .inner{display:flex;width:100%;max-width:360px;margin:0 auto}
-  .s-hero .cta{gap:10px}
-  .s-hero .date{font-size:16px;height:50px;padding:0 16px;gap:10px}
-  .s-hero .date i{height:14px}
-  .s-hero .btn{font-size:15px;height:50px;padding:0 14px;gap:8px}
 
-  .s-brand .h2{margin:12px 0 18px;font-size:clamp(30px,8.4vw,46px)}
-  .s-brand .disc,.s-brand .peek{display:none}
-  .s-brand .cup{width:72%!important;max-width:340px;margin:32px auto 0;background:var(--aqua);border-radius:50%;padding:8% 9% 5%}
-  .s-brand .points{grid-template-columns:1fr 1fr!important;margin-top:32px;gap:22px 16px}
-  .s-brand .points svg{width:32px;height:32px}
-  .s-brand .points b{font-size:17px}
-  .s-brand .points span{font-size:13px}
-  .s-brand .name{margin-top:20px;font-size:14px}
 
-  .s-char .logo{width:80%!important;max-width:380px;margin:28px 0 20px}
-  .s-char dl{width:auto!important;font-size:15px;grid-template-columns:72px 1fr}
-  .s-char .grid{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
-  .s-char figure{padding:8px;border-radius:16px}
-  .s-char figure img{height:auto;width:78%}
-  .s-char figcaption{font-size:12px}
 
-  .s-menu .head{display:block}
-  .s-menu .head .lead{text-align:left;margin-top:10px}
-  .s-menu .items{grid-template-columns:1fr;gap:16px;margin-top:24px}
-  .s-menu .item{display:grid;grid-template-columns:38% 1fr;text-align:left;align-items:center;padding:18px;gap:0 16px;border-radius:20px}
-  .s-menu .item .pic{height:auto;grid-row:span 5}
-  .s-menu .item .pic img{height:auto;width:100%}
-  .s-menu .item .en{margin-top:0;font-size:11px}
-  .s-menu .item h3{font-size:22px}
-  .s-menu .item .p{font-size:26px}
-  .s-menu .item .d{font-size:14px;margin-top:4px}
-  .s-menu .item .ch{display:none}
-  .s-menu .note{margin-top:16px}
 
-  .s-top .price{font-size:19px;margin:8px 0 24px}
-  .s-top .lists{grid-template-columns:1fr 1fr;gap:20px}
-  .s-top .lists .two{grid-column:1/-1}
-  .s-top .lists h3{font-size:17px}
-  .s-top .lists ul{font-size:15px;line-height:1.75}
-  .s-top .base{margin:20px 0 32px;font-size:14px}
-  .s-top .sig{padding:28px 20px;border-radius:20px}
-  .s-top .sig ol{grid-template-columns:1fr}
-  .s-top .sig .tt h3{font-size:22px}
-  .s-top .sig img{width:60%;margin:0 auto 6px}
-  .s-top .sig li b{font-size:18px}
-  .s-top .sig li span{font-size:14px}
 
-  .s-order .head-lead{margin:12px 0 24px}
-  .s-order .steps{grid-template-columns:1fr;gap:14px}
-  .s-order .steps li{min-height:0;padding:22px 24px;border-radius:20px}
-  .s-order .steps h3{font-size:23px;margin:14px 0 6px}
-  .s-order .steps p{font-size:15px;width:auto;padding-right:90px}
-  .s-order .steps img{width:84px;right:16px;bottom:16px}
 
 
   .s-ask .stage{padding-bottom:0}
@@ -358,17 +198,9 @@ textarea{resize:none;height:64px}
   .s-ask .info .sns{top:5px}
   .s-ask .info p span{display:block;margin-right:0}
   .s-ask .info .corp span{flex-basis:100%}
-  .s-ask .map{display:none!important}
 
   /* 모바일 다듬기 */
-  .s-hero .vid{position:relative!important;left:auto;top:auto;width:100%!important;max-width:460px;height:auto!important;aspect-ratio:16/9;margin:0 auto 22px;border-width:4px;border-radius:20px}
-  .s-hero .sound{position:absolute!important;right:10px;bottom:10px;font-size:13px;padding:7px 12px}
-  .s-hero .sound svg{width:16px}
   .stage{padding-top:88px;padding-bottom:64px}
-  .s-hero .stage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:110px}
-  .s-brand .cup{width:76%!important;max-width:320px;aspect-ratio:1;object-fit:contain;padding:9%}
-  .s-char figcaption{font-size:13px}
-  .s-menu .item .en{font-size:12px}
   .agree input{width:22px;height:22px}
   .s-ask .pol a{padding:10px 0}
   .s-ask .info .mail{display:inline-block;padding:8px 0}
@@ -376,45 +208,9 @@ textarea{resize:none;height:64px}
 }
 
 /* 블랙 화이트 미니멀: 장식 걷어내기 */
-.sesame{background-image:none!important}
-.hl,.s-hero .mk{background:none;padding:0}
-.btn,.gnb .ask,.s-hero .date,.go,.s-top .sig .tag,.s-ask .info .sns,.dots span,.s-order .steps .no{border-radius:0!important}
-.btn{border-width:1px}
 .gnb{border-bottom:1px solid transparent}
 .gnb .ask{border-width:1px}
 .gnb .ask:hover{background:var(--plum);border-color:var(--plum);color:var(--milk)}
-.btn.fill{background:var(--plum);border-color:var(--plum);color:var(--milk)}
-.btn.fill:hover{background:var(--milk);color:var(--plum)}
-.s-hero .t1{font-size:84px;letter-spacing:-0.045em}
-.s-hero .pre{color:var(--plum);font-size:28px;font-weight:800;letter-spacing:-0.02em}
-.s-hero .date{background:var(--aqua);color:var(--plum)}
-/* 바탕을 흰색으로 두고 영상을 살짝 넘치게 키워, 화면 배율에 따라 가장자리에 선이 비치지 않게 한다 */
-.s-hero .vid{border-radius:0;border:0;background:var(--milk);box-shadow:none}
-.s-hero .film{transform:scale(1.006)}
-.s-hero .sound{border-radius:0;background:rgba(17,17,17,.78)}
-.s-brand .disc{border-radius:0;background:var(--aqua)}
-.s-brand .cup{filter:none}
-.s-brand .points li{border-top-width:1px}
-.s-char figure{background:#fff;border:1px solid var(--line)}
-.s-char dl{border-top-width:1px}
-.s-menu .item{background:none;border:0;border-top:1px solid var(--plum);border-radius:0;padding:0;text-align:left}
-.s-menu .item .pic{height:330px;align-items:center;background:var(--aqua)}
-.s-menu .item .pic img{height:270px;filter:none}
-.s-menu .item .en{color:var(--sub);margin-top:18px}
-.s-menu .item .p{color:var(--plum);font-size:30px;font-weight:800;margin-top:6px}
-.s-menu .item .ch{display:none}
-.s-top{background:var(--plum);color:var(--milk)}
-.s-top .price{color:var(--silver)}
-.s-top .lists{border-top:1px solid var(--milk)}
-.s-top .lists h3{color:var(--silver)}
-.s-top .lists ul{color:var(--milk)}
-.s-top .sig{border-radius:0}
-.s-top .sig li,.s-top .sig .note{border-top-color:var(--line)}
-.s-top .sig .tag{color:var(--sub);border-color:var(--silver)}
-.s-top .sig li em{color:var(--sub)}
-.s-order .steps li{background:#fff;border:0;border-top:1px solid var(--plum);border-radius:0;padding:32px 0 0}
-.s-order .steps .no{background:var(--plum);color:var(--milk)}
-.s-order .steps img{right:0;bottom:0}
 .s-ask .side{border-radius:0}
 .s-ask .side p{color:#33363A}
 .s-ask form{border-radius:0}
@@ -422,107 +218,25 @@ input,select,textarea{border-bottom-width:1px}
 .go:hover{background:var(--aqua);color:var(--plum)}
 .s-ask .info{color:#A9ACB1}
 .s-ask .info .sns{border-color:#5F6368}
-.s-ask .map a{color:#A9ACB1}
-@media (max-width:1100px), (max-height:620px){
-  .s-brand .cup{border-radius:0}
-  .s-menu .item{display:block;padding:0}
-  .s-menu .item .pic{height:220px}
-  .s-menu .item .pic img{height:180px;width:auto}
-  .s-order .steps li{padding:22px 0 0}
-  .s-hero .t1{font-size:clamp(34px,10vw,52px)}
-  .s-char figure,.s-menu .item,.s-order .steps li,.s-top .sig,.s-hero .vid{border-radius:0!important}
-}
 @media (max-width:1100px) and (min-width:820px){
   .stage{max-width:960px;padding-left:40px;padding-right:40px}
   .s-ask form{grid-template-columns:1fr 1fr!important}
-  .s-order .steps,.s-menu .items{grid-template-columns:repeat(3,1fr)}
-  .s-menu .item{display:block;text-align:center}
-  .s-char .grid{grid-template-columns:repeat(4,1fr)}
-}
-/* 데스크톱 브랜드 사진 축소 */
-@media (min-width:1101px) and (min-height:621px){
-  .s-brand .disc{left:1098px;top:257px;width:540px;height:540px}
-  .s-brand .cup{left:1198px;top:309px;width:340px}
-  .s-brand .peek{left:1547px;top:670px;width:160px}
-  .s-brand .name{top:830px}
 }
 
 /* 모바일 간격 정리: 섹션 여백을 절반으로, 메뉴는 사진 왼쪽 글 오른쪽 */
 @media (max-width:1100px), (max-height:620px){
   .stage{padding-top:44px;padding-bottom:44px}
-  .s-hero .stage{min-height:0;display:block;padding-top:84px;padding-bottom:36px}
   .gnb nav{max-height:calc(100dvh - 64px);overflow-y:auto}
-  .s-top .sig{margin-top:28px}
-  .s-top .sig img{width:min(44%,240px);margin:14px auto 18px}
-  .s-top .sig ol{grid-template-columns:repeat(3,1fr);column-gap:20px}
 }
 @media (max-width:819px){
   p,h2,h3,li{text-wrap:wrap}
-  .lead,.s-order .steps p{text-wrap:pretty}
-  .s-brand .name,.s-top .sig .note{text-wrap:balance}
   .stage{padding:40px 20px}
-  .s-hero .stage{padding:80px 20px 32px}
-  .s-hero .vid{max-width:none;margin-bottom:18px}
-  .s-hero .inner{max-width:none}
-  .s-hero .pre{font-size:17px}
-  .s-hero .t1{margin:2px 0 16px}
-  .kicker{font-size:12px}
-  .h2,.s-brand .h2{font-size:clamp(26px,7.4vw,38px)}
   .lead{font-size:15px;line-height:1.55}
 
-  .s-brand .h2{margin:8px 0 12px}
-  .s-brand .lead+.lead{margin-top:8px}
-  .s-brand .points{margin-top:22px;gap:14px 16px}
-  .s-brand .points li:last-child{grid-column:1/-1}
-  .s-brand .points li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding-top:12px}
-  .s-brand .points svg{width:28px;height:28px;margin:0;grid-row:span 2}
-  .s-brand .points b{font-size:16px;line-height:1.3}
-  .s-brand .points span{font-size:12.5px;line-height:1.35}
-  .s-brand .points .bar{margin:0 .15em}
-  .s-brand .cup{width:100%!important;max-width:none;aspect-ratio:16/10;padding:14px;margin-top:22px}
-  .s-brand .name{margin-top:12px;font-size:13px}
 
-  .s-char .h2{margin:8px 0 12px}
-  .s-char .logo{width:62%!important;margin:20px 0 14px}
-  .s-char dl{font-size:14px;row-gap:4px;padding-top:12px;grid-template-columns:60px 1fr}
-  .s-char .grid{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-  .s-char figure{aspect-ratio:1/1.1;padding:6px;gap:2px}
-  .s-char figure img{width:auto;height:62%}
-  .s-char figcaption{font-size:12px;line-height:1.3}
 
-  .s-menu .items{gap:0;margin-top:18px}
-  .s-menu .item{display:grid;grid-template-columns:128px 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:18px;padding:14px 0;text-align:left}
-  .s-menu .item:last-child{border-bottom:1px solid var(--plum)}
-  .s-menu .item .pic{grid-column:1;grid-row:1/-1;height:128px}
-  .s-menu .item .pic img{height:108px;width:auto}
-  .s-menu .item .en,.s-menu .item h3,.s-menu .item .p,.s-menu .item .d{grid-column:2}
-  .s-menu .item .en{grid-row:2;margin:0;font-size:11px;letter-spacing:.1em}
-  .s-menu .item h3{grid-row:3;font-size:20px;margin-top:2px}
-  .s-menu .item .p{grid-row:4;font-size:22px;margin-top:2px}
-  .s-menu .item .d{grid-row:5;margin-top:4px}
 
-  .s-top .price{font-size:16px;margin:4px 0 16px}
-  .s-top .lists{gap:16px;padding-top:18px}
-  .s-top .lists h3{margin-bottom:6px;font-size:16px}
-  .s-top .lists ul{line-height:1.65}
-  .s-top .sig{margin-top:24px;padding:20px 16px}
-  .s-top .sig img{width:44%;margin:12px auto 14px}
-  .s-top .sig ol{grid-template-columns:1fr}
-  .s-top .sig li{padding:10px 0}
-  .s-top .sig li b{font-size:16px}
-  .s-top .sig li em,.s-top .sig li span{font-size:13px;line-height:1.45}
-  .s-top .sig .note{padding-top:12px;font-size:13px}
 
-  .s-order .head-lead{margin:8px 0 16px}
-  .s-order .steps{gap:0}
-  .s-order .steps li{padding:16px 0}
-  .s-order .steps li{min-height:112px}
-  .s-order .steps li:last-child{padding-bottom:0;min-height:96px}
-  .s-order .steps li:last-child img{bottom:0!important}
-  .s-order .steps .no{font-size:12px;padding:2px 10px}
-  .s-order .steps h3{font-size:20px;margin:8px 0 2px}
-  .s-order .steps p{font-size:14px}
-  .s-order .steps img{width:76px;bottom:14px}
 
 
   .s-ask .stage{padding-bottom:0}
@@ -541,46 +255,83 @@ input,select,textarea{border-bottom-width:1px}
   .s-ask .info{margin:0 -20px;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
   .s-ask .info .row1{margin-bottom:20px}
 }
-/* 메뉴와 주문 방법: 같은 3열 격자에 가운데 정렬. 제목 높이, 칸의 좌우 위치와 위아래 끝을 두 화면에서 똑같이 맞춘다.
-   주문 방법은 글이 주인공이고 캐릭터는 작은 장식이다.
-   translateX 값은 반짝이나 땀방울 때문에 치우친 그림을 컵 중심 기준으로 되돌리는 보정값 */
-@media (min-width:1101px) and (min-height:621px){
-  .s-menu .head{top:140px;text-align:center}
-  .s-menu .items,.s-order .steps{top:370px;gap:32px}
-  .s-order .h2{top:140px;width:1600px;text-align:center}
-  .s-order .head-lead{top:229px;width:1600px;text-align:center}
-  .s-menu .item,.s-order .steps li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;min-height:0}
-  .s-menu .item .pic{width:100%;height:330px;display:flex;align-items:center;justify-content:center;background:var(--aqua)}
-  .s-menu .item .pic img{position:static;width:auto;height:270px}
-  .s-order .steps h3{font-size:36px;line-height:1.15;margin:4px 0 0}
-  .s-order .steps p{width:auto;font-size:17px;line-height:1.5;margin-top:8px}
-  .s-menu .item:nth-child(1) .pic img{transform:translateX(-0.2px)}
-  .s-menu .item:nth-child(2) .pic img{transform:translateX(-0.2px)}
-  .s-menu .item:nth-child(3) .pic img{transform:translateX(-0.4px)}
-  .s-order .steps li{height:479px;justify-content:center;background:var(--aqua)}
-  .s-order .steps .no{background:none;color:var(--sub);padding:0;font-size:18px;letter-spacing:.1em;line-height:1.3}
-  .s-order .steps h3{font-size:52px;line-height:1.15;margin:10px 0 0}
-  .s-order .steps p{width:auto;font-size:21px;line-height:1.5;color:#33363A;margin-top:14px}
-  .s-order .steps .pic{margin-top:44px}
-  .s-order .steps .pic img{position:static;width:auto;height:112px}
-  .s-order .steps li:nth-child(-n+2) .pic img{transform:translateX(-2px)}
-  .s-order .steps li:nth-child(3) .pic img{transform:translateX(2px)}
-}
 /* 좁은 화면에서는 점 이름표가 셋째 칸을 가리므로 마우스를 올렸을 때만 보인다 */
 @media (max-width:1700px){.dots a.on:not(:hover) span{opacity:0}}
-/* 메인: 가장 큰 자리는 로고, Before it melts 는 작은 보조 문구 */
-.s-hero .inner{width:600px}
-.s-hero .brand{width:100%;height:auto;margin:0 0 22px}
-.s-hero .pre{line-height:1.3}
-.s-hero .tag{font-size:18px;font-weight:600;color:var(--sub);line-height:1.3;margin:8px 0 26px}
-@media (max-width:1100px), (max-height:620px){
-  .s-hero .inner{width:100%}
-  .s-hero .brand{width:78%;margin:4px auto 14px}
-  .s-hero .tag{font-size:15px;margin:4px 0 18px}
+.s-ask{background:var(--milk)}
+/* 공통 격자: 좌우 여백 160, 본문 1600을 5칸(칸 294.4, 간격 32)으로 나눔. 왼쪽 2칸 621, 오른쪽 3칸 947 */
+.gnb .ask,.go,.s-ask .info .sns{border-radius:0!important}
+@media (min-width:1101px) and (min-height:621px){
+  .s-ask .side{width:620.8px;padding:52px 40px}
+  .s-ask form{left:780.8px;width:979.2px;padding:52px 32px}
+  .s-ask .pol,.s-ask .info{left:160px}
 }
-/* 회색 이미지 칸이 있는 화면에서는 칸 위 구분선을 뺀다 (모바일 목록의 구분선은 유지) */
-@media (min-width:820px){.s-menu .item{border-top:0}}
-@media (min-width:1101px) and (min-height:621px){.s-order .steps li{border-top:0}}
+/* 휴대폰 정렬: 왼쪽 시작선 하나, 메뉴 3칸과 같은 세로선, 제목 24px, 구역 간격 40px */
+@media (max-width:1100px), (max-height:620px){
+  .s-ask .side h2{margin-bottom:6px}
+  .s-ask .stage{padding-top:40px}
+  .s-ask .side p{font-size:15px}
+  .s-ask .side,.s-ask form{padding:20px}
+  .s-ask .pol{margin-top:40px}
+}
+.ln{display:block}
+@media (max-width:374px){.s-hero .story{font-size:14px;letter-spacing:-.02em}}
+@media (max-width:620px){.s-ask .side img{width:72px}}
+/* 첫 화면: 가운데 정렬 */
+.s-hero,.s-menu{background:var(--milk);color:var(--plum)}
+.s-hero .intro{position:absolute;left:600px;top:146px;width:720px;text-align:center}
+.s-hero .brand{width:540px;height:auto;margin:0 auto}
+.s-hero .pre{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-top:22px}
+.s-hero .story{font-size:18px;color:var(--sub);margin-top:8px}
+.s-hero .vid{position:relative;aspect-ratio:16/9;overflow:hidden;margin-top:26px}
+.s-hero .vid::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
+.s-hero .film{display:block;width:100%;height:100%;object-fit:cover}
+.s-hero .sound{position:absolute;z-index:1;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;color:var(--milk);background:rgba(17,17,17,.78);border:0;padding:8px 14px;cursor:pointer}
+.s-hero .sound svg{width:18px}
+.s-hero .sound .on{display:none}
+.s-hero .sound[aria-pressed="true"] .on{display:inline}
+.s-hero .sound[aria-pressed="true"] .off{display:none}
+.s-hero .date{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 24px;background:var(--plum);color:var(--milk);font-size:21px}
+.s-hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.s-hero .cta a{display:flex;align-items:center;justify-content:center;height:60px;border:1px solid var(--plum);font-size:19px;font-weight:700;transition:.2s}
+.s-hero .cta a.fill,.s-hero .cta a:hover{background:var(--plum);color:var(--milk)}
+/* 메뉴: 같은 3칸 */
+.s-menu .board{position:absolute;left:360px;top:190px;width:1200px}
+.s-menu h2{font-size:52px;text-align:center;margin-bottom:32px}
+.s-menu .menu{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center}
+.s-menu .pic{height:290px;background:var(--aqua);display:flex;align-items:center;justify-content:center}
+.s-menu .pic img{height:244px;width:auto}
+.s-menu h3{font-size:28px;margin-top:20px}
+.s-menu .p{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.s-menu .d{font-size:17px;color:var(--sub)}
+.s-menu .info2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;font-size:18px;line-height:1.55;color:var(--sub)}
+.s-menu .info2 div{display:flex;align-items:center;justify-content:center;gap:28px;height:96px;border-top:1px solid var(--plum);border-bottom:1px solid var(--line)}
+.s-menu .info2 dt{font-weight:800;color:var(--plum)}
+.s-menu .info2 b{color:var(--plum)}
+@media (max-width:1100px), (max-height:620px){
+  .s-hero .stage{padding-top:92px;padding-bottom:0}
+  .s-hero .brand{width:min(72%,340px)}
+  .s-hero .pre{font-size:clamp(21px,5.8vw,30px);margin-top:16px}
+  .s-hero .story{font-size:15px;margin-top:6px}
+  .s-hero .story span{display:block}
+  .s-hero .vid{margin-top:20px}
+  .s-hero .sound{font-size:14px;min-height:40px}
+  .s-hero .date{height:52px;padding:0 16px;font-size:16px}
+  .s-hero .cta{gap:10px;margin-top:10px}
+  .s-hero .cta a{height:52px;font-size:16px}
+  .s-menu .stage{padding-top:48px;padding-bottom:0}
+  .s-menu h2{font-size:24px;margin-bottom:14px}
+  .s-menu .menu{gap:10px}
+  .s-menu .pic{height:auto;aspect-ratio:1}
+  .s-menu .pic img{height:82%}
+  .s-menu h3{font-size:clamp(15px,4.1vw,24px);margin-top:10px}
+  .s-menu .p{font-size:clamp(18px,4.9vw,28px)}
+  .s-menu .d{font-size:13px;letter-spacing:-.02em}
+  .s-menu .info2{grid-template-columns:1fr;gap:0;margin-top:22px;font-size:15px}
+  .s-menu .info2 div{display:grid;grid-template-columns:calc((100% - 20px)/3) 1fr;gap:10px;align-items:start;height:auto;padding:14px 0;border-top:1px solid var(--line);border-bottom:0}
+  .s-menu .info2 div:last-child{border-bottom:1px solid var(--line)}
+}
+@media (max-width:1100px){.gnb .logo{padding:10px 0}.s-ask .pol a,.s-ask .info .mail{display:inline-flex;align-items:center;min-height:44px}}
+.s-hero .cta a.fill:hover{background:var(--milk);color:var(--plum)}
 </style>
 </head>
 <body>
@@ -589,9 +340,7 @@ input,select,textarea{border-bottom-width:1px}
   <a class="logo" href="#main" aria-label="아스께끼 홈"><img class="dk" src="assets/logo.png" alt="아스께끼 ASKEKKI"><img class="lt" src="assets/logo-cream.png" alt="" aria-hidden="true"></a>
   <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   <nav id="gnbnav">
-    <a href="#brand" data-cat="brand">브랜드</a>
     <a href="#menu" data-cat="menu">메뉴</a>
-    <a href="#order" data-cat="order">주문 방법</a>
     <a href="gallery.html">팝업 갤러리</a>
     <a class="ask" href="#ask">문의</a>
   </nav>
@@ -602,149 +351,47 @@ input,select,textarea{border-bottom-width:1px}
 <main>
 
 <section class="sec s-hero" id="main" data-label="메인" data-cat="main">
-    <div class="stage">
+  <div class="stage">
     <h1 class="sr">아스께끼, 서울우유 저지밀크 100% 프리미엄 아이스크림</h1>
-    <div class="vid">
-      <video class="film" autoplay muted loop playsinline preload="auto" aria-label="아스께끼 홍보 영상"><source src="assets/promo-mobile.mp4" type="video/mp4" media="(max-width:819px)"><source src="assets/promo.mp4" type="video/mp4"></video>
-      <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜기</span></button>
-    </div>
-    <div class="copy"><div class="inner">
+    <div class="intro">
       <img class="brand" src="assets/logo.png" alt="아스께끼 ASKEKKI">
-      <p class="pre">서울우유 저지밀크 100% 프리미엄 아이스크림</p>
-      <p class="tag" lang="en">Before it melts</p>
-      <div class="cta">
-        <p class="date">롯데월드몰 팝업<i></i>3월 1일 ~ 3월 31일</p>
-        <a class="btn fill" href="#menu">메뉴 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="#order">주문 방법</a>
+      <p class="pre">서울우유 저지밀크 100% <span class="nowrap">프리미엄 아이스크림</span></p>
+      <p class="story"><span>아스께끼는 예전에 아이스크림을 부르던 말입니다.</span> <span>우유는 서울우유 저지밀크만 씁니다.</span></p>
+      <div class="vid">
+        <video class="film" autoplay muted loop playsinline preload="auto" aria-label="아스께끼 홍보 영상"><source src="assets/promo-mobile.mp4" type="video/mp4" media="(max-width:819px)"><source src="assets/promo.mp4" type="video/mp4"></video>
+        <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜기</span></button>
       </div>
-    </div></div>
-  </div>
-</section>
-
-<section class="sec s-brand sesame" id="brand" data-label="브랜드" data-cat="brand">
-  <div class="stage">
-    <div class="txt">
-      <p class="kicker">Korean sweets, reimagined.</p>
-      <h2 class="h2">서울우유<br>저지밀크 100%</h2>
-      <p class="lead">아스께끼는 우유로 서울우유 저지밀크만 쓰는 <br>프리미엄 소프트아이스크림입니다.</p>
-      <p class="lead">저지밀크는 유지방과 유단백 함량이 높은 저지소의 우유입니다. <br>맛은 오리지널, 홍시, 흑임자 세 가지입니다.</p>
+      <p class="date"><b>롯데월드몰 팝업</b><span>3월 1일 ~ 3월 31일</span></p>
+      <div class="cta"><a class="fill" href="#menu">메뉴 보기</a><a href="#ask">가맹·제휴 문의</a></div>
     </div>
-    <ul class="points">
-      <li><svg viewBox="0 0 48 48" fill="currentColor"><path d="M19 4h10v6l3 6v26a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V16l3-6z"/><path d="M19 28h10v9H19z" fill="#9EA1A6"/></svg><b>서울우유 저지밀크</b><span>우유는 100% 저지밀크</span></li>
-      <li><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 4c3 4 2 6 6 8 5 2 7 6 5 10H13c-2-4 0-8 5-10 4-2 3-5 6-8z"/><path d="M11 25h26l-3 17H14z"/></svg><b>세 가지 맛</b><span>오리지널 <i class="bar" aria-hidden="true"></i> 홍시 <i class="bar" aria-hidden="true"></i> 흑임자</span></li>
-      <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 42 38 14"/><circle cx="31" cy="21" r="6" fill="currentColor"/><circle cx="39" cy="13" r="5" fill="currentColor"/><path d="M12 8v10M7 13h10" stroke-width="3.4"/></svg><b>토핑 추가</b><span>1회 1,000원</span></li>
-    </ul>
-    <div class="disc" aria-hidden="true"></div>
-    <img class="cup" src="assets/cup-milk.png?v=2" alt="ASKEKKI 로고 컵에 담긴 오리지널 밀크">
-    <img class="peek" src="assets/char-peek2.png?v=2" alt="" aria-hidden="true">
-    <p class="name">이름은 예전에 아이스크림을 부르던 말 <span class="nowrap">‘아스께끼’에서</span> 가져왔습니다.</p>
   </div>
 </section>
 
-<section class="sec s-char sesame" id="character" data-label="캐릭터" data-cat="brand">
+<section class="sec s-menu" id="menu" data-label="메뉴" data-cat="menu">
   <div class="stage">
-    <div class="txt">
-
-      <h2 class="h2">태극을 얹은<br>소프트아이스크림</h2>
-      <p class="lead">로고 위와 옆에서 얼굴을 내밀고 있는 캐릭터입니다. <br>머리에 태극 문양과 작은 꽃을 달았습니다. <br>기분과 맛에 따라 표정과 색이 달라집니다.</p>
-      <img class="logo" src="assets/logo.png" alt="캐릭터가 얼굴을 내민 아스께끼 워드마크">
-      <dl>
-        <dt>모티프</dt><dd>소프트아이스크림과 태극 문양, 작은 꽃</dd>
-        <dt>색</dt><dd>검정 단색 기본, 어두운 바탕에서는 흰색</dd>
-        <dt>쓰임</dt><dd>컵 스티커, 팝업 연출, 굿즈</dd>
+    <div class="board">
+      <h2>메뉴</h2>
+      <ul class="menu">
+        <li><div class="pic"><img src="assets/cup-milk.png?v=2" alt="컵에 담은 흰색 오리지널 밀크"></div><h3>오리지널 밀크</h3><p class="p">6,900원</p><p class="d">진한 우유 맛</p></li>
+        <li><div class="pic"><img src="assets/cup-hongsi.png?v=2" alt="컵에 담은 주황색 홍시 밀크"></div><h3>홍시 밀크</h3><p class="p">7,900원</p><p class="d">달콤한 홍시와 곶감</p></li>
+        <li><div class="pic"><img src="assets/cup-heuk.png?v=2" alt="컵에 담은 회색 흑임자 밀크"></div><h3>흑임자 밀크</h3><p class="p">7,900원</p><p class="d">고소한 볶은 깨</p></li>
+      </ul>
+      <dl class="info2">
+        <div><dt>주문 방법</dt><dd><span class="ln">키오스크에서 맛과 토핑을 고르고</span> <span class="ln">픽업대에서 받아 가세요.</span></dd></div>
+        <div><dt>토핑 추가</dt><dd>1회 <b>1,000원</b></dd></div>
       </dl>
     </div>
-    <div class="grid">
-      <figure><img src="assets/char-basic.png?v=2" alt="기본 표정의 아스께끼 캐릭터"></figure>
-      <figure><img src="assets/char-happy.png?v=2" alt="눈웃음 짓는 캐릭터"></figure>
-      <figure><img src="assets/char-wink.png?v=2" alt="윙크하며 하트를 띄운 캐릭터"></figure>
-      <figure><img src="assets/char-sparkle.png?v=2" alt="눈을 반짝이는 캐릭터"></figure>
-      <figure><img src="assets/char-surprise.png?v=2" alt="깜짝 놀란 캐릭터"></figure>
-      <figure><img src="assets/char-sleepy.png?v=2" alt="졸린 캐릭터"></figure>
-      <figure><img src="assets/char-pout.png?v=2" alt="삐친 캐릭터"></figure>
-      <figure><img src="assets/char-winter.png?v=2" alt="목도리를 두른 겨울 캐릭터"></figure>
-      <figure><img src="assets/char-milk.png?v=2" alt="밀크 맛 캐릭터"><figcaption>밀크</figcaption></figure>
-      <figure><img src="assets/char-hongsi.png?v=2" alt="홍시 맛 주황색 캐릭터"><figcaption>홍시</figcaption></figure>
-      <figure><img src="assets/char-heuk.png?v=2" alt="흑임자 맛 회색 캐릭터"><figcaption>흑임자</figcaption></figure>
-      <figure><img src="assets/char-peek-side.png?v=2" alt="옆에서 빼꼼 내다보는 캐릭터"></figure>
-    </div>
   </div>
 </section>
 
-<section class="sec s-menu sesame" id="menu" data-label="메뉴" data-cat="menu">
-  <div class="stage">
-    <div class="head">
-      <h2 class="h2">메뉴</h2>
-      <p class="lead">세 가지 맛 모두 서울우유 저지밀크로 만듭니다. <br>토핑은 1회 추가에 1,000원입니다.</p>
-    </div>
-    <div class="items">
-      <div class="item">
-        <img class="ch" src="assets/char-milk.png?v=2" alt="" aria-hidden="true">
-        <div class="pic"><img src="assets/cup-milk.png?v=2" alt="컵에 담은 흰색 오리지널 밀크"></div>
-        <p class="en">ORIGINAL MILK</p><h3>오리지널 밀크</h3>
-        <p class="p">6,900원</p>
-        <p class="d">서울우유 저지밀크의 진한 우유 맛</p>
-      </div>
-      <div class="item">
-        <img class="ch" src="assets/char-hongsi.png?v=2" alt="" aria-hidden="true">
-        <div class="pic"><img src="assets/cup-hongsi.png?v=2" alt="컵에 담은 주황색 홍시 밀크"></div>
-        <p class="en">HONGSI MILK</p><h3>홍시 밀크</h3>
-        <p class="p">7,900원</p>
-        <p class="d">홍시와 곶감의 단맛</p>
-      </div>
-      <div class="item">
-        <img class="ch" src="assets/char-heuk.png?v=2" alt="" aria-hidden="true">
-        <div class="pic"><img src="assets/cup-heuk.png?v=2" alt="컵에 담은 회색 흑임자 밀크"></div>
-        <p class="en">BLACK SESAME MILK</p><h3>흑임자 밀크</h3>
-        <p class="p">7,900원</p>
-        <p class="d">볶은 깨의 고소한 맛</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec s-top" id="topping" data-label="토핑" data-cat="menu" data-dark>
-  <div class="stage">
-    <h2 class="h2">토핑</h2>
-    <p class="price">1회 추가 1,000원</p>
-    <div class="lists">
-      <div class="two"><h3>크런치 및 가루류</h3><ul><li>딸기 가루</li><li>오미자 가루</li><li>단호박 퍼프 가루</li><li>옥수수 보리 가루</li><li>쑥 가루</li><li>자색고구마 가루</li><li>백미</li><li>흑임자 가루</li></ul></div>
-      <div><h3>꽂이용 과자류</h3><ul><li>유과류</li><li>떡류</li></ul></div>
-      <div><h3>드리즐 소스류</h3><ul><li>흑임자 소스</li><li>조청 카라멜 소스</li><li>오미자 소스</li></ul></div>
-    </div>
-    <div class="sig">
-      <div class="tt"><h3>시그니처 조합</h3><span class="tag">개발 중</span></div>
-      <img src="assets/cup-signature.png" alt="소프트아이스크림 위에 분홍, 노랑, 흰색 쌀 퍼프를 가득 올린 시그니처 메뉴 연출 이미지">
-      <ol>
-        <li><b>색동 쌀크런치</b><em>밀크 베이스</em><span>오색 쌀 퍼프, 누룽지</span></li>
-        <li><b>흑임자 먹빛</b><em>흑임자 베이스</em><span>흑미 퍼프, 흑임자 소스</span></li>
-        <li><b>오미자 방울</b><em>밀크 베이스</em><span>오미자 소스, 동결건조 딸기</span></li>
-      </ol>
-      <p class="note">조합과 가격은 아직 확정 전입니다. 사진은 연출 이미지입니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec s-order sesame" id="order" data-label="주문 방법" data-cat="order">
-  <div class="stage">
-    <h2 class="h2">주문 방법</h2>
-    <p class="lead head-lead">맛을 고르고 원하는 토핑을 추가하시면 됩니다. <br>토핑은 1회 추가에 1,000원입니다.</p>
-    <ol class="steps">
-      <li><span class="no">STEP 1</span><h3>키오스크 주문</h3><p>맛과 토핑을 고르고 결제합니다.</p><div class="pic"><img src="assets/char-sparkle.png?v=2" alt="" aria-hidden="true"></div></li>
-      <li><span class="no">STEP 2</span><h3>아이스크림 제조</h3><p>직원이 토핑까지 정량으로 담아 드립니다.</p><div class="pic"><img src="assets/char-happy.png?v=2" alt="" aria-hidden="true"></div></li>
-      <li><span class="no">STEP 3</span><h3>픽업대 수령</h3><p>받으시면 녹기 전에 바로 드세요.</p><div class="pic"><img src="assets/char-flinch.png?v=2" alt="" aria-hidden="true"></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec s-ask sesame" id="ask" data-label="문의" data-cat="ask" data-dark-below="380">
+<section class="sec s-ask" id="ask" data-label="문의" data-cat="ask" data-dark-below="380">
   <div class="bleed policy"></div>
   <div class="bleed foot"></div>
   <div class="stage">
     <div class="side">
       <div>
         <h2>가맹·제휴 문의</h2>
-        <p>가맹, 팝업 입점, 협업, 단체 주문 문의를 받습니다. <br>확인 후 연락드리겠습니다.</p>
+        <p><span class="ln">가맹, 팝업 입점, 협업, 단체 주문 문의를 받습니다.</span> <span class="ln">확인 후 연락드립니다.</span></p>
       </div>
       <img src="assets/char-happy.png?v=2" alt="" aria-hidden="true">
     </div>
@@ -758,8 +405,8 @@ input,select,textarea{border-bottom-width:1px}
       <label class="full">문의하실 내용<textarea name="msg" maxlength="800" placeholder="문의 내용을 적어 주세요"></textarea></label>
       <div class="agree">
         <div>
-          수집 항목: 성함, 연락처, 회사·소속, 문의 유형, 문의하실 내용 <i class="bar" aria-hidden="true"></i> 이용 목적: 문의 확인과 답변<br>
-          동의를 거부할 수 있으며, 거부하면 문의 접수가 어렵습니다.<br>
+          수집 항목: 성함, 연락처, 회사·소속, 문의 유형, 문의하실 내용 <i class="bar" aria-hidden="true"></i> 이용 목적: 문의 확인과 답변 <br>
+          동의를 거부할 수 있으며, 거부하면 문의 접수가 어렵습니다. <br>
           보유 기간: 문의일로부터 1년
           <label><input type="checkbox" name="agree"> 개인정보 수집과 이용에 동의합니다 (필수)</label>
         </div>
@@ -780,12 +427,6 @@ input,select,textarea{border-bottom-width:1px}
       <p><span>© 2026 ASKEKKI. All rights reserved.</span></p>
     </div>
 
-    <div class="map">
-      <div><h4>브랜드</h4><a href="#brand">브랜드 소개</a><a href="#character">로고와 캐릭터</a></div>
-      <div><h4>메뉴</h4><a href="#menu">세 가지 맛</a><a href="#topping">토핑</a><a href="#order">주문 방법</a></div>
-      <div><h4>팝업</h4><a href="#main">롯데월드몰 팝업</a><a href="gallery.html">팝업 갤러리</a></div>
-      <div><h4>문의</h4><a href="#ask">가맹·제휴 문의</a><a href="privacy.html">개인정보처리방침</a></div>
-    </div>
   </div>
 </section>
 
