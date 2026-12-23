@@ -16,6 +16,12 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://askekki.com/franchise.html">
+<link rel="alternate" hreflang="ko" href="https://askekki.com/franchise.html">
+<link rel="alternate" hreflang="en" href="https://askekki.com/franchise.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://askekki.com/franchise.html?lang=ja">
+<link rel="alternate" hreflang="zh-CN" href="https://askekki.com/franchise.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://askekki.com/franchise.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
@@ -133,16 +139,27 @@ main{display:block;width:100%;padding:0}
 .w .sp img{height:auto;object-fit:cover;padding:0;aspect-ratio:1200/744}
 .w .sp span{font-size:16px;font-weight:400;color:#33363A;line-height:1.55;margin-top:4px}
 .w .sp.two{grid-template-columns:1fr 1fr}
-@media (max-width:900px){.w .sp,.w .sp.two{grid-template-columns:1fr;gap:22px;border-top:0}.w .sp li{display:block;padding:0;border:0}.w .sp img{margin-bottom:10px}.w .sp span{font-size:15px}}</style>
+@media (max-width:900px){.w .sp,.w .sp.two{grid-template-columns:1fr;gap:22px;border-top:0}.w .sp li{display:block;padding:0;border:0}.w .sp img{margin-bottom:10px}.w .sp span{font-size:15px}}/* 언어 선택. 휴대폰에서는 메인으로 자리에 놓임(로고가 메인 링크) */
+.lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;color:#6B665C}
+.lang a:hover,.lang a[aria-current]{color:var(--plum)}
+.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:640px){.gnb .right .back{display:none}.gnb .right{gap:8px}.lang{order:-1;font-size:13px}.lang a{min-width:27px}.gnb .ask{white-space:nowrap;padding-left:11px;padding-right:11px;font-size:14px}}
+@media (min-width:385px) and (max-width:640px){.lang a{min-width:32px}}
+@media (max-width:374px){.gnb .logo img{width:104px}.lang{font-size:12px}.lang a{min-width:24px}.gnb .ask{font-size:13px;padding-left:9px;padding-right:9px}.gnb .right{gap:5px}}
+@media (max-width:340px){.gnb .logo img{width:84px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"아스께끼","item":"https://askekki.com/"},{"@type":"ListItem","position":2,"name":"창업 안내","item":"https://askekki.com/franchise.html"}]}]}</script>
+<script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
 </head>
 <body>
 
 <header class="gnb">
-  <a class="logo" href="index.html" aria-label="아스께끼 메인으로"><img src="assets/logo.png" alt="아스께끼 ASKEKKI"></a>
+  <a class="logo" href="index.html" aria-label="아스께끼 메인으로"><img src="assets/logo.webp" alt="아스께끼 ASKEKKI"></a>
   <div class="right">
     <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>메인으로</span></a>
     <a class="ask" href="index.html#ask">문의</a>
+    <div class="lang" role="group" aria-label="언어"><a href="franchise.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="franchise.html?lang=en" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="franchise.html?lang=ja" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a><a href="franchise.html?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="CN 简体中文">CN</a></div>
   </div>
 </header>
 
@@ -159,6 +176,7 @@ main{display:block;width:100%;padding:0}
       <li><b>팝업 운영</b>롯데월드몰 팝업에서 맛별 판매량과 손님 반응을 확인합니다.</li>
       <li><b>원가와 제조 시간 확인</b>맛과 토핑마다 원가와 한 컵을 만드는 시간을 잽니다.</li>
       <li><b>매장 운영 방식 정리</b>제조와 위생, 응대 방법을 교육할 수 있게 정리합니다.</li>
+      <li><b>직영점 운영</b>직영점에서 메뉴와 운영 방식이 그대로 돌아가는지 확인합니다.</li>
       <li><b>정보공개서 등록</b>가맹사업법에 따라 정보공개서를 등록한 뒤 모집을 시작합니다.</li>
     </ol>
   </div>
@@ -204,12 +222,13 @@ main{display:block;width:100%;padding:0}
 
 <footer>
   <div>
-    <img class="logo" src="assets/logo-cream.png" alt="아스께끼 ASKEKKI">
+    <img class="logo" src="assets/logo-cream.webp" alt="아스께끼 ASKEKKI">
     <p style="margin-top:16px"><span class="nw">케이 로건(Logan)</span> <i class="bar" aria-hidden="true"></i> <span class="nw">대표자 이성일</span> <i class="bar" aria-hidden="true"></i> <span class="nw">사업자등록번호 301-37-28983</span><br>경기도 의정부시 신흥로 265, 5층</p>
   </div>
   <p>© 2026 ASKEKKI. All rights reserved.</p>
 </footer>
 
+<script>window.applyLang&&applyLang('franchise')</script>
 <script>
 {
 const back=document.querySelector('.back');
@@ -218,6 +237,32 @@ back.addEventListener('click',e=>{
   try{const r=new URL(document.referrer);fromMain=r.origin===location.origin&&/(\/|index\.html)$/.test(r.pathname)}catch(_){}
   if(fromMain&&history.length>1){e.preventDefault();history.back()}
 });
+}
+</script>
+<script>
+// 언어를 바꿔도 보던 위치 유지
+{
+const KEY='langpos',SKIP='.gnb,nav,.dots,.lang',go=document.querySelector('.lang');
+const list=()=>[...document.querySelectorAll('section,h1,h2,h3,h4,p,li,dt,dd,figure,img,form,label,input,footer')].filter(e=>!e.closest(SKIP));
+const paged=()=>document.querySelector('main .sec')&&!matchMedia('(max-width:1100px), (max-height:620px)').matches;
+go&&go.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  a.hash=paged()?location.hash:'';
+  if(paged()||scrollY<40)return;
+  const L=list();let k=-1,y=0;
+  L.forEach((x,i)=>{const r=x.getBoundingClientRect();if(r.width&&r.height&&(k<0||Math.abs(r.top-120)<Math.abs(y-120))){k=i;y=r.top}});
+  try{sessionStorage.setItem(KEY,JSON.stringify({k,y,n:L.length,t:Date.now()}))}catch(_){}
+});
+let p=null;try{p=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(_){}
+if(p&&Date.now()-p.t<30000&&!paged()){
+  const L=list(),x=L[p.k];
+  if(x&&L.length===p.n){
+    let last;
+    const set=()=>{scrollTo({top:scrollY+x.getBoundingClientRect().top-p.y,behavior:'instant'});last=scrollY};
+    set();
+    addEventListener('load',()=>{if(Math.abs(scrollY-last)<3)set()});
+  }
+}
 }
 </script>
 </body>
