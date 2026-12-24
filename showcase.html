@@ -752,14 +752,13 @@ body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',system-ui,sans
 .hero{background:#DADDE1}.hero:not(.lt){background:#1a1a1a}
 .hero.lt{color:#111}
 .drip{position:absolute;left:0;top:-1px;width:100%;height:92px;fill:var(--bg);pointer-events:none;z-index:1}
-.drip g{transform-origin:0 0;animation:dripin 1.5s calc(.1s + var(--i)*.05s) var(--ease) both}
+.hero>.drip{top:-2px;box-shadow:0 -2px 0 2px var(--bg)}.drip g{transform-origin:0 0;animation:dripin 1.5s calc(.1s + var(--i)*.05s) var(--ease) both}
 .drip g path{transform-origin:0 3px}
 .hero .drip g path,.slo .drip g path{animation:melt calc(5s + var(--i)*.37s) calc(1.4s + var(--i)*-.9s) ease-in-out infinite alternate}
 @keyframes dripin{from{transform:scaleY(.02)}}
 @keyframes melt{from{transform:scaleY(.86)}to{transform:scaleY(1.24)}}
 .flow{position:absolute;inset:0;overflow:hidden;container-type:size;color:#FFFDF8;pointer-events:none}
-svg.pour{position:absolute;bottom:0;right:-9.5%;width:max(111cqw,179cqh);height:auto;aspect-ratio:790/441;filter:drop-shadow(0 6px 18px rgba(60,66,76,.16));animation:pour 1.7s .25s cubic-bezier(.45,0,.3,1) both}
-@keyframes pour{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 -5% -5% -5%)}}
+svg.pour{position:absolute;bottom:0;right:-9.5%;width:max(111cqw,179cqh);height:auto;aspect-ratio:790/441;overflow:visible}
 .wv{position:absolute;left:0;bottom:0;width:200%;height:60px;fill:#FFFDF8;animation:wave 14s linear infinite}
 @keyframes wave{to{transform:translateX(-50%)}}
 .hero.full .wv{height:58px}
@@ -839,7 +838,11 @@ svg.pour{position:absolute;bottom:0;right:-9.5%;width:max(111cqw,179cqh);height:
 .tpc{height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
 .tpc img{height:112px;width:100%;object-fit:contain;margin-bottom:14px}.tpc b{font-size:var(--t4);font-weight:600;line-height:1.25}.tpc span{font-size:var(--t5);color:var(--mid);margin-top:2px}
 .tpc.sg{height:360px}.tpc.sg img{height:236px}.tpc.sg b{font-size:var(--t3);letter-spacing:-.02em}
+/* 우유 그림은 끝이 보이지 않게 칸 가장자리까지 채움 */
 .dlc .art{height:auto;width:68%;max-height:130px}.dlc .a-basic,.dlc .a-persimmon,.dlc .a-sesame{height:140px;width:auto}
+.dlc .a-pour,.dlc .a-wave,.dlc .a-drip{position:absolute;left:0;width:100%;max-width:none;max-height:none;aspect-ratio:auto}.dlc .a-pour{inset:0;height:100%}.dlc .a-wave{bottom:0;height:52%}.dlc .a-drip{top:0;height:62%}
+.dlc:has(.a-wave){background:linear-gradient(#111 75%,#FFFAF0 75%)!important}
+@media(max-width:900px){.cons[data-poses=logo] svg{width:min(118%,690px)}}
 
 @container pg (max-width:900px){.sws.five{grid-template-columns:repeat(6,1fr)}.sws.five>*{grid-column:span 2}.sws.five>:nth-child(n+4){grid-column:span 3}.tp{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @container pg (max-width:760px){.fpick{grid-template-columns:repeat(4,64px)}.faces{height:560px}.fbig .art{height:300px}.tp{grid-template-columns:1fr 1fr!important}.row.three .use{height:240px}}
@@ -1056,7 +1059,7 @@ const hero=(i,h='h1')=>`<header class="hero ${LT.includes(CH[i].k)?'lt':''}" dat
 const cover=()=>`<header class="hero full lt" data-host>${cv('milk')}<div class="flow">${pour()}</div>${wave()}<h1 aria-label="아스께끼 브랜드 가이드"><span class="w lg"><span class="l" style="--i:0">${art('logo')}</span></span><br>${['Brand','Guide'].map((w,q)=>`<span class="w ${q?'':'thin'}">${[...w].map((l,i)=>`<span class="l" style="--i:${i+q*5+3}">${l}</span>`).join('')}</span>`).join(' ')}</h1></header>`;
 const consCard=(poses,names,chips)=>`<div class="card cons" data-poses="${poses}"><div class="chips">${chips.map((n,i)=>`<button class="chip" aria-pressed="${!i}">${n}</button>`).join('')}</div>${names.length>1?seg(names,'abs'):''}<svg viewBox="-163 -69 326 138" role="img" aria-label="선으로 그려지는 ${NAME[poses.split(',')[0]]}"></svg></div>`;
 const sw=([n,h],big)=>`<button class="swc ${big?'big':''}" data-copy="${h}" style="background:${h};color:${isLight(h)?'#111':'#fff'}"><b>${n}</b><span>${h}</span></button>`;
-const dl=(id,t,items)=>sec(id,t,[],`<div class="row dls">${items.map(([n,bg,c])=>`<div class="card dlc" style="background:${bg};color:${c}">${art(n)}<button class="btn" data-dl="${n}" data-c="${c}" style="color:${isLight(bg)?'#111':'#fff'}" aria-label="${NAME[n]} SVG 내려받기">SVG</button></div>`).join('')}</div>`);
+const dl=(id,t,items)=>sec(id,t,[],`<div class="row dls">${items.map(([n,bg,c])=>`<div class="card dlc" style="background:${bg};color:${c}">${art(n).replace('<svg ',`<svg preserveAspectRatio="${{pour:'xMaxYMax slice',wave:'none',drip:'xMidYMin slice'}[n]||'xMidYMid'}" `)}<button class="btn" data-dl="${n}" data-c="${c}" style="color:${n==='wave'||isLight(bg)?'#111':'#fff'}" aria-label="${NAME[n]} SVG 내려받기">SVG</button></div>`).join('')}</div>`);
 
 /* 움직이는 로고: 글자마다, 캐릭터마다 따로 */
 const logoMotion=()=>`<svg class="lm" viewBox="600 335 757 177" role="img" aria-label="움직이는 아스께끼 로고"><defs><clipPath id="ct"><rect x="900" y="290" width="170" height="117"/></clipPath><clipPath id="cs"><rect x="1296" y="380" width="80" height="130"/></clipPath><clipPath id="cl">${LOGO.lt.map(d=>`<path d="${d}"/>`).join('')}</clipPath></defs>${LOGO.lt.map((d,i)=>`<g class="lt" style="--i:${i}"><path d="${d}"/></g>`).join('')}<g class="milkfill" clip-path="url(#cl)"><g class="up"><path d="${WV.replace('V60','V140')}" transform="translate(600 326) scale(.63 2.6)"/></g></g><g clip-path="url(#ct)"><g class="pk t">${LOGO.top}</g></g><g clip-path="url(#cs)"><g class="pk s">${LOGO.side}</g></g></svg>`;
@@ -1093,7 +1096,7 @@ const PAGES=[
   +sec('flavor','Flavors',[],`<div class="row three fl">${[['milk','Original Milk','#fff'],['persimmon','Hongsi Milk','#FBD3B0'],['sesame','Black Sesame Milk','#CFCCC8']].map(([k,n,b])=>`<div class="card chc" style="background:${b};color:#111">${art(k)}<span class="cap" style="color:#33363A">${n}</span></div>`).join('')}</div>`)
   +sec('season','Seasons',[],`<div class="row two fl">${[['winter','Winter','#DCE7F1'],['summer','Summer','#FFE9BD']].map(([k,n,b])=>`<div class="card chc" style="background:${b};color:#111">${art(k)}<span class="cap" style="color:#33363A">${n}</span></div>`).join('')}</div>`),
 ()=>hero(3)
-  +sec('flow','Milk Pour',[],`<div class="card flowc" data-host>${cv('silver')}<div class="flow">${pour()}</div><button class="replay dk"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.300 3.800A4.500 4.500 0 1 1 1.500 6M2 1.200v2.800h2.800"/></svg>Replay</button></div>`)
+  +sec('flow','Milk Pour',[],`<div class="card flowc" data-host>${cv('silver')}<div class="flow">${pour()}</div></div>`)
   +sec('edge','Melting Edge',['커서를 가까이 대면 더 길게 흘러내립니다.'],`<div class="card edge">${drip('big')}${seg(['Milk','Hongsi','Black Sesame'],'abs')}</div>`)
   +sec('wave','Milk Wave',[],`<div class="card wvc">${wave()}</div>`),
 ()=>hero(4)
@@ -1103,40 +1106,70 @@ const PAGES=[
 ()=>hero(5)
   +sec('face2','Typeface',['한글과 영문 모두 프리텐다드로 씁니다.'],`<div class="row two"><div class="card fc kr"><b>녹기<br>전에</b><span>Pretendard Bold</span></div><div class="card fc mt"><b>Before<br>it melts</b><span>Pretendard Light</span></div></div>`)
   +sec('weight','Weight',['강조할 단어만 굵게, 나머지는 얇게 씁니다.'],`<div class="card wt"><div class="wl">Before it <p>melts</p></div><label><input type="range" min="100" max="900" value="700" step="10" aria-label="글자 굵기"><output>700</output></label></div>`)
-  +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'Before it melts','Title 92'],[44,700,'골라 먹는 세 가지 맛','Heading 44'],[21,600,'저지밀크로 만든 소프트아이스크림','Subhead 21'],[14,400,'받으신 자리에서 바로 드시면 가장 맛있습니다.','Body 14'],[12,400,'이미지는 연출 콘셉트입니다.','Caption 12']].map(([s,w,t,n])=>`<div><p style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.035:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
+  +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'Before it melts','Title 92'],[44,700,'골라 먹는 세 가지 맛','Heading 44'],[21,600,'저지밀크로 만든 소프트아이스크림','Subhead 21'],[14,400,'받으신 자리에서 바로 드시면 가장 맛있습니다.','Body 14'],[12,400,'아스께끼 브랜드 가이드','Caption 12']].map(([s,w,t,n])=>`<div><p style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.035:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
   +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>저지밀크를 꽃잎 모양<br>프릴로 짜 올린<br>소프트아이스크림</p></div><div class="card panel"><h3>Letter Spacing</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>Line Height</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
 ()=>hero(6)
   +sec('pick','Menu',['컵 전용 메뉴입니다.'],`<div class="row pick"><div class="card wipe" id="dish"></div><div class="card" id="order" data-host>${MENU.map((m,i)=>`<div class="bg ${i?'':'on'}">${cv(m[5])}</div>`).join('')}<p class="lb">Flavor</p>${seg(['Milk','Hongsi','Black Sesame'],'m')}<div class="big"><h3></h3><div class="ln"><span></span><b></b></div></div></div></div>`)
   +sec('topping','Toppings',['1회 추가할 때마다 1,000원입니다.'],`<div class="row four tp">${[['rice','White Rice','백미'],['corn-barley','Corn & Barley','옥수수 보리'],['black-sesame','Black Sesame','흑임자'],['strawberry','Strawberry','딸기'],['omija','Omija','오미자'],['pumpkin','Pumpkin Puff','단호박 퍼프'],['mugwort','Mugwort','쑥'],['sweet-potato','Purple Sweet Potato','자색고구마']].map(([f,n,k])=>`<div class="card tpc"><img src="assets/topping/${f}.webp" alt=""><b>${n}</b><span>${k}</span></div>`).join('')}</div>`)
-  +sec('sig','Signature',['개발 중인 조합입니다. 구성과 가격은 바뀔 수 있습니다.'],`<div class="row three">${[['saekdong','Saekdong Rice Crunch','색동 쌀크런치'],['heukimja','Black Sesame Ink','흑임자 먹빛'],['omija','Omija Drops','오미자 방울']].map(([f,n,k])=>`<div class="card tpc sg"><img src="assets/sig-${f}.webp" alt=""><b>${n}</b><span>${k}</span></div>`).join('')}</div><p class="fine">이미지는 연출 콘셉트입니다.</p>`),
+  +sec('sig','Signature',['개발 중인 조합입니다. 구성과 가격은 바뀔 수 있습니다.'],`<div class="row three">${[['saekdong','Saekdong Rice Crunch','색동 쌀크런치'],['heukimja','Black Sesame Ink','흑임자 먹빛'],['omija','Omija Drops','오미자 방울']].map(([f,n,k])=>`<div class="card tpc sg"><img src="assets/sig-${f}.webp" alt=""><b>${n}</b><span>${k}</span></div>`).join('')}</div>`),
 ()=>hero(7)
   +dl('d-logo','Logo',[['logo','#FFFFFF','#111111'],['logo','#111111','#FFFAF0'],['word','#E4E6E9','#111111']])
   +dl('d-char','Character',[['basic','#E4E6E9','#111111'],['persimmon','#FBD3B0','#111111'],['sesame','#CFCCC8','#111111']])
   +dl('d-milk','Milk',[['pour','#C9CCD1','#FFFAF0'],['wave','#111111','#FFFAF0'],['drip','#F7A15A','#FFFAF0']]),
 ];
 
-/* 선이 먼저 그어지고 그 위에 그림이 채워지는 도면. 모눈 한 칸은 그림 크기에서 구함 */
+/* 우유: 처음부터 부어진 채로 표면이 출렁이고 방울이 튐. 끝과 시작이 없는 움직임 */
+const DROPS=[[1215,1085,190,8,2.6,0],[1250,1150,130,5.5,2.1,.9],[1300,1200,235,6.5,3.1,1.5],[1335,1275,165,4.5,2.4,.4]];
+function initPour(svg){
+  if(RM)return;
+  const path=$('path',svg),src=path.getAttribute('d').match(/[A-Za-z]|-?\d*\.?\d+/g).map(v=>/[A-Za-z]/.test(v)?v:+v);
+  const dr=DROPS.map(d=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',d[3]);c.setAttribute('fill','currentColor');c.setAttribute('cy',700);svg.append(c);return c});
+  let on=false,raf=0,t=0,last=0;
+  const draw=()=>{
+    let d='';
+    for(let i=0;i<src.length;){
+      if(typeof src[i]==='string'){d+=src[i++];continue}
+      const x=src[i++],y=src[i++],st=1-ss(320,440,y),cr=(1-st)*ss(1110,1210,x)*clamp((600-y)/170),pl=(1-st)*clamp((646-y)/50);
+      d+=(x+cr*7*Math.sin(1.9*t+y*.012)+st*3.5*Math.sin(y*.035-5*t)).toFixed(1)+' '+(y+pl*(5*Math.sin(x*.016-1.6*t)+2.5*Math.sin(x*.031+2.3*t))+cr*9*Math.sin(2.4*t+x*.03)).toFixed(1)+' ';
+    }
+    path.setAttribute('d',d);
+    DROPS.forEach(([a,b,h,,T,o],i)=>{const q=Math.min(1,((t+o)%T)/1.15);dr[i].setAttribute('cx',(a+(b-a)*q).toFixed(1));dr[i].setAttribute('cy',(626-4*h*q*(1-q)).toFixed(1))});
+  };
+  const loop=now=>{if(!on||!svg.isConnected)return;t+=Math.min(.05,(now-last)/1000);last=now;draw();raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===on)return;on=v;cancelAnimationFrame(raf);if(on){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(svg);
+}
+/* 선이 먼저 그어지고 그 위에 그림이 채워지는 도면 */
 function initCons(card,seen){
   const POSES=card.dataset.poses.split(','),svg=$('svg',card),chips=$$('.chip',card);let shown=false;
   svg.innerHTML='<g class="lyr" stroke="var(--ink)" stroke-opacity=".2" stroke-width=".22" fill="none"></g><g class="geo"></g><rect class="zone" stroke-width=".4" stroke-dasharray="2 1.6"/>';
   const geo=$('.geo',svg),f=z=>z.toFixed(3);
+  /* 안내선은 모눈이 아니라 그림의 실제 좌표에서 구함 */
+  const SH='path,circle,ellipse,rect,line,polyline',box=(e,G)=>{const M=G.multiply(e.getCTM());if(Math.abs(M.b)+Math.abs(M.c)<1e-4){const r=e.getBBox(),u=[M.a*r.x+M.e,M.a*(r.x+r.width)+M.e],v=[M.d*r.y+M.f,M.d*(r.y+r.height)+M.f];return [Math.min(...u),Math.min(...v),Math.max(...u),Math.max(...v)]}const n=e.getTotalLength(),b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<=60;i++){const q=e.getPointAtLength(n*i/60),x=M.a*q.x+M.c*q.y+M.e,y=M.b*q.x+M.d*q.y+M.f;b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}return b};
   const build=n=>{
-    const lg=n==='logo';geo.innerHTML=`<g>${ART[n].s}</g>`;const m=geo.firstChild,bb=m.getBBox(),s=Math.min(104/bb.height,150/bb.width),R=bb.width/bb.height;
-    let ny=0,be=9;for(let k=2;k<=26;k+=2){const u=bb.height*s/k;if(u<4.2||u>7.6)continue;const e=Math.abs(R*k-2*Math.round(R*k/2));if(e<be-.02){be=e;ny=k}}
-    const nx=2*Math.round(R*ny/2),u=bb.height*s/ny,gx=Math.floor((lg?92:82)/u),gy=Math.floor((lg?40:67)/u),GW=gx*u,GH=gy*u;
-    let grid='';const gl=(d,k)=>grid+=`<path class="g" pathLength="1" style="--dl:${(Math.abs(k)*.035).toFixed(2)}s" d="${d}"/>`;
-    for(let k=-gx;k<=gx;k++)gl(`M${f(k*u)} ${f(-GH)}V${f(GH)}`,k);for(let k=-gy;k<=gy;k++)gl(`M${f(-GW)} ${f(k*u)}H${f(GW)}`,k);$('.lyr',svg).innerHTML=grid;
-    const zm=lg?Math.max(1,Math.round(51*s/u)):2,Z=$('.zone',svg);[['x',-(nx/2+zm)*u],['y',-(ny/2+zm)*u],['width',(nx+2*zm)*u],['height',(ny+2*zm)*u]].forEach(([k,v])=>Z.setAttribute(k,f(v)));
-    const L=m.cloneNode(true),SH='path,circle,ellipse,rect,line,polyline',it=$$(SH,L);
-    it.forEach((e,i)=>{['fill','stroke','stroke-width','opacity'].forEach(a=>e.removeAttribute(a));e.setAttribute('class','el d');e.setAttribute('pathLength','1');e.setAttribute('style',`--t:${i<9?1.9:1.2}s;--dl:${(.6+Math.min(i,40)*.05).toFixed(2)}s`)});
-    const D=Math.min(GH,GW);
-    geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M${f(-GW)} 0H${f(GW)}"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 ${f(-GH)}V${f(GH)}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.12s" d="M${f(-D)} ${f(-D)} ${f(D)} ${f(D)}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.18s" d="M${f(D)} ${f(-D)} ${f(-D)} ${f(D)}"/>
-      <g transform="scale(${s}) translate(${-(bb.x+bb.width/2)} ${-(bb.y+bb.height/2)})" style="--sw:${.42/s}"><g class="ln">${L.innerHTML}</g><g class="fill late" style="--dl:2.1s">${ART[n].s}</g></g><g class="gd"></g>`;
-    /* 획의 끝이 칸 선과 만나는 자리에만 안내선, 원의 중심과 반지름은 반 칸 단위 */
-    const G=geo.getCTM().inverse(),bx=$$('.ln .el',geo).map(e=>{const b=e.getBBox(),M=G.multiply(e.getCTM()),P=(x,y)=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f],[l,t]=P(b.x,b.y),[r,q]=P(b.x+b.width,b.y+b.height);return{l,t,r,m:q,a:(r-l)*(q-t)}}).sort((p,q)=>q.a-p.a);
-    const pick=(v,e)=>v.map(z=>z/u).filter(z=>Math.abs(z-Math.round(z))<.2).map(Math.round).reduce((o,z)=>(o.length<9&&z&&Math.abs(z)<e&&o.every(k=>Math.abs(k-z)>1)&&o.push(z),o),[e,-e]),ds=[...pick(bx.flatMap(b=>[b.t,b.m]),ny/2).map(z=>`M${f(-GW)} ${f(z*u)}H${f(GW)}`),...pick(bx.flatMap(b=>[b.l,b.r]),nx/2).map(z=>`M${f(z*u)} ${f(-GH)}V${f(GH)}`)];
-    const hf=z=>Math.round(z/u*2)/2*u,cs=bx.filter(b=>{const q=(b.r-b.l)/(b.m-b.t);return q>.72&&q<1.4}).map(b=>[hf((b.l+b.r)/2),hf((b.t+b.m)/2),hf(Math.max(b.r-b.l,b.m-b.t)/2)]).filter(c=>c[2]>=u&&Math.abs(c[1])+c[2]<=GH+.1).reduce((o,c)=>(o.length<5&&o.every(k=>Math.hypot(k[0]-c[0],k[1]-c[1])+Math.abs(k[2]-c[2])>u*1.5)&&o.push(c),o),[]);
-    $('.gd',geo).innerHTML=ds.map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(.2+i*.055).toFixed(2)}s" d="${d}"/>`).join('')+cs.map((c,i)=>`<circle class="d" pathLength="1" style="--t:1.2s;--dl:${(.55+i*.12).toFixed(2)}s" cx="${f(c[0])}" cy="${f(c[1])}" r="${f(c[2])}"/>`).join('');
+    const lg=n==='logo';geo.innerHTML=`<g>${ART[n].s}</g>`;const m=geo.firstChild,G=m.getCTM().inverse(),bx=$$(SH,m).map(e=>({e,b:box(e,G)}));
+    const x0=Math.min(...bx.map(q=>q.b[0])),y0=Math.min(...bx.map(q=>q.b[1])),x1=Math.max(...bx.map(q=>q.b[2])),y1=Math.max(...bx.map(q=>q.b[3])),bw=x1-x0,bh=y1-y0,s=lg?232/bw:Math.min(104/bh,150/bw),X=x=>(x-x0-bw/2)*s,Y=y=>(y-y0-bh/2)*s;
+    let ox,oy,ux,uy,vs,hs,cs;
+    if(lg){
+      /* 모눈: 글자 높이 4칸, 글자 줄 전체 너비 28칸 */
+      const L=bx.slice(0,7).map(q=>q.b),cap=400.51,base=497.89;ox=X(L[0][0]);oy=Y(base);ux=(L[6][2]-L[0][0])*s/28;uy=(base-cap)*s/4;
+      vs=[...L.flatMap(b=>[b[0],b[2]]),x1].map(X);hs=[y0,cap,base].map(Y);
+      /* K의 둥근 끝 세 곳과 태극 두 곳은 실제로 원 */
+      cs=[...[0,212.39,322.91].map(d=>[898.73+d,421.22,22.12]),[997.42,372.15,11.94],[1322.29,461.67,11.94]].map(([x,y,r])=>[X(x),Y(y),r*s]);
+    }else{
+      const R=bw/bh;let ny=0,be=9;for(let k=2;k<=26;k+=2){const u=bh*s/k;if(u<4.2||u>7.6)continue;const e=Math.abs(R*k-2*Math.round(R*k/2));if(e<be-.02){be=e;ny=k}}
+      ox=oy=0;ux=bw*s/(2*Math.round(R*ny/2));uy=bh*s/ny;
+      const big=bx.slice().sort((p,q)=>(q.b[2]-q.b[0])*(q.b[3]-q.b[1])-(p.b[2]-p.b[0])*(p.b[3]-p.b[1]));vs=[X(x0),X(x1)];hs=[Y(y0),Y(y1)];
+      cs=big.filter(q=>q.e.tagName==='circle').map(q=>[X((q.b[0]+q.b[2])/2),Y((q.b[1]+q.b[3])/2),(q.b[2]-q.b[0])*s/2]).filter(c=>c[2]>uy).slice(0,1);
+    }
+    const EX=lg?156:82,EY=lg?56:67,V=[],H=[];for(let k=Math.ceil((-EX-ox)/ux);ox+k*ux<=EX;k++)V.push(ox+k*ux);for(let k=Math.ceil((-EY-oy)/uy);oy+k*uy<=EY;k++)H.push(oy+k*uy);
+    const vl=x=>`M${f(x)} ${f(H[0])}V${f(H[H.length-1])}`,hl=y=>`M${f(V[0])} ${f(y)}H${f(V[V.length-1])}`,gl=(d,k)=>`<path class="g" pathLength="1" style="--dl:${(k*.02).toFixed(2)}s" d="${d}"/>`;
+    $('.lyr',svg).innerHTML=V.map((x,k)=>gl(vl(x),k)).join('')+H.map((y,k)=>gl(hl(y),k)).join('');
+    const pad=lg?51*s:2*uy,Z=$('.zone',svg);[['x',X(x0)-pad],['y',Y(y0)-pad],['width',bw*s+2*pad],['height',bh*s+2*pad]].forEach(([k,v])=>Z.setAttribute(k,f(v)));
+    const L=m.cloneNode(true);
+    $$(SH,L).forEach((e,i)=>{['fill','stroke','stroke-width','opacity'].forEach(a=>e.removeAttribute(a));e.setAttribute('class','el d');e.setAttribute('pathLength','1');e.setAttribute('style',`--t:${i<9?1.9:1.2}s;--dl:${(.6+Math.min(i,40)*.05).toFixed(2)}s`)});
+    geo.innerHTML=`<g class="gd">${[...hs.map(hl),...vs.map(vl)].map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(i*.05).toFixed(2)}s" d="${d}"/>`).join('')}</g>
+      <g transform="scale(${s}) translate(${-(x0+bw/2)} ${-(y0+bh/2)})" style="--sw:${.42/s}"><g class="ln">${L.innerHTML}</g><g class="fill late" style="--dl:2.1s">${ART[n].s}</g></g>
+      <g class="gd">${cs.map((c,i)=>`<circle class="d" pathLength="1" style="--t:1.2s;--dl:${(.55+i*.12).toFixed(2)}s" cx="${f(c[0])}" cy="${f(c[1])}" r="${f(c[2])}"/>`).join('')}</g>`;
   };
   const play=()=>{card.classList.remove('play');void card.getBoundingClientRect();card.classList.add('play')},on=i=>chips[i].getAttribute('aria-pressed')==='true';
   build(POSES[0]);let auto=[];
@@ -1237,7 +1270,7 @@ function initPage(p,i){
   $$('.cons',p).forEach(c=>initCons(c,seen));
   has('#mo',m=>{const play=()=>{m.classList.remove('play');void m.offsetWidth;m.classList.add('play')},K=['peek','drop','pour'];seen(m,.6,play);$('.replay',m).onclick=play;initSeg($('.seg',m),k=>{K.forEach((c,j)=>m.classList.toggle(c,j===k));play()});initTilt(m,$('.tilt',m))});
   $$('.logo-card',p).forEach(initLogoCard);
-  has('#pg',()=>initTry(p));has('#dish',()=>initMenu(p));has('.faces',initFaces);has('.edge',initEdge);has('.flowc',c=>{const f=$('.flow',c),r=()=>{const n=f.cloneNode(true);f.innerHTML='';void f.offsetWidth;f.append(...n.childNodes)};seen(c,.4,r);$('.replay',c).onclick=r});
+  has('#pg',()=>initTry(p));has('#dish',()=>initMenu(p));has('.faces',initFaces);has('.edge',initEdge);$$('svg.pour',p).forEach(initPour);
   
   has('#car',c=>{const b=$$('.bg',c);seen(c,.4,()=>b[0].classList.add('on'));initSeg($('.seg',c),k=>b.forEach((x,j)=>x.classList.toggle('on',j===k)))});
   has('video',v=>{if(!RM)new IntersectionObserver(e=>e[e.length-1].isIntersecting?v.play().catch(()=>{}):v.pause(),{root:p,threshold:.3}).observe(v);else v.controls=true});
