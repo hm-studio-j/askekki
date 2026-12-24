@@ -36,6 +36,17 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--plum)}
 footer{background:var(--plum);color:#A9ACB1;font-size:14px;padding:32px clamp(20px,6vw,160px)}
 @media (max-width:700px){footer .bar{display:none}footer .nw{display:block}}
 @media (max-width:900px){header a{padding:12px 0}main a{display:inline-block;padding:10px 0}}
+/* 휴대폰 글 정리(모든 페이지 공통): 행간은 좁게, 마지막 줄에 한 단어만 남지 않게 */
+@media (max-width:900px){
+  p,li,dt,dd,td,th,label,.agree,.agree div{text-wrap:balance!important}
+  p,li,dt,dd,td,th{line-height:1.5!important}
+  .agree .bar{display:block;width:0;height:0;margin:0}
+  h1,h2,h3,h4{text-wrap:balance!important}
+  .agree div{text-wrap:pretty!important}
+  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer span{white-space:nowrap!important}
+  :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
+}
 </style>
 </head>
 <body>
